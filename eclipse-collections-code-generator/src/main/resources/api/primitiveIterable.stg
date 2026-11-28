@@ -19,6 +19,15 @@ import java.util.NoSuchElementException;
 <(wideStatisticsImport.(type))>
 
 <(comparatorImports.(type))(type)>
+import org.eclipse.collections.api.annotation.category.Aggregating;
+import org.eclipse.collections.api.annotation.category.Converting;
+import org.eclipse.collections.api.annotation.category.Counting;
+import org.eclipse.collections.api.annotation.category.Filtering;
+import org.eclipse.collections.api.annotation.category.Finding;
+import org.eclipse.collections.api.annotation.category.Grouping;
+import org.eclipse.collections.api.annotation.category.Iterating;
+import org.eclipse.collections.api.annotation.category.Testing;
+import org.eclipse.collections.api.annotation.category.Transforming;
 import org.eclipse.collections.api.bag.primitive.Mutable<name>Bag;
 import org.eclipse.collections.api.block.function.primitive.<name>ToBooleanFunction;
 import org.eclipse.collections.api.block.function.primitive.<name>ToByteFunction;
@@ -65,11 +74,13 @@ public interface <name>Iterable extends PrimitiveIterable
      * Returns a primitive iterator that can be used to iterate over the <name>Iterable in an
      * imperative style.
      */
+    @Iterating
     <name>Iterator <type>Iterator();
 
     /**
      * Converts the <name>Iterable to a primitive <type> array.
      */
+    @Converting
     <type>[] toArray();
 
     /**
@@ -77,6 +88,7 @@ public interface <name>Iterable extends PrimitiveIterable
      * to store its elements and is returned from the method, otherwise a new array of the appropriate size is allocated
      * and returned. If the iterable is empty, the target array is returned unchanged.
      */
+    @Converting
     default <type>[] toArray(<type>[] target)
     {
         return this.toList().toArray(target);
@@ -85,12 +97,14 @@ public interface <name>Iterable extends PrimitiveIterable
     /**
      * Returns true if the value is contained in the <name>Iterable, and false if it is not.
      */
+    @Testing
     boolean contains(<type> value);
 
     /**
      * Returns true if all of the values specified in the source array are contained
      * in the <name>Iterable, and false if they are not.
      */
+    @Testing
     default boolean containsAll(<type>... source)
     {
         if (this.size() \<= 32 || source.length \< 4)
@@ -122,6 +136,7 @@ public interface <name>Iterable extends PrimitiveIterable
      * Returns true if all of the values specified in the source <name>Iterable are contained
      * in the <name>Iterable, and false if they are not.
      */
+    @Testing
     default boolean containsAll(<name>Iterable source)
     {
         if (this.size() \<= 32 || source.size() \< 4)
@@ -141,6 +156,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 11.0
      */
+    @Testing
     default boolean containsAny(<type>... source)
     {
         <name>Iterable inside = this;
@@ -164,6 +180,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 11.0
      */
+    @Testing
     default boolean containsAny(<name>Iterable source)
     {
         <name>Iterable outside = this;
@@ -192,6 +209,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 11.0
      */
+    @Testing
     default boolean containsNone(<type>... source)
     {
         <name>Iterable inside = this;
@@ -215,6 +233,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 11.0
      */
+    @Testing
     default boolean containsNone(<name>Iterable source)
     {
         <name>Iterable outside = this;
@@ -240,6 +259,7 @@ public interface <name>Iterable extends PrimitiveIterable
     /**
      * Applies the <name>Procedure to each element in the <name>Iterable.
      */
+    @Iterating
     default void forEach(<name>Procedure procedure)
     {
         this.each(procedure);
@@ -250,11 +270,13 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 7.0.
      */
+    @Iterating
     void each(<name>Procedure procedure);
 
     /**
      * @since 9.0.
      */
+    @Iterating
     default <name>Iterable tap(<name>Procedure procedure)
     {
         this.forEach(procedure);
@@ -265,12 +287,14 @@ public interface <name>Iterable extends PrimitiveIterable
      * Returns a new <name>Iterable with all of the elements in the <name>Iterable that
      * return true for the specified predicate.
      */
+    @Filtering
     <name>Iterable select(<name>Predicate predicate);
 
     /**
      * Returns a new <name>Iterable with all of the elements in the <name>Iterable that
      * return false for the specified predicate.
      */
+    @Filtering
     <name>Iterable reject(<name>Predicate predicate);
 
     /**
@@ -278,6 +302,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 8.1.
      */
+    @Filtering
     default \<R extends Mutable<name>Collection> R select(<name>Predicate predicate, R target)
     {
         this.each(each ->
@@ -295,6 +320,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 8.1.
      */
+    @Filtering
     default \<R extends Mutable<name>Collection> R reject(<name>Predicate predicate, R target)
     {
         this.each(each ->
@@ -311,6 +337,7 @@ public interface <name>Iterable extends PrimitiveIterable
      * Returns a new collection with the results of applying the specified function on each element of the source
      * collection.  This method is also commonly called transform or map.
      */
+    @Transforming
     \<V> RichIterable\<V> collect(<name>ToObjectFunction\<? extends V> function);
 
     /**
@@ -318,6 +345,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 8.1.
      */
+    @Transforming
     default \<V, R extends Collection\<V>\> R collect(<name>ToObjectFunction\<? extends V> function, R target)
     {
         this.each(each -> target.add(function.valueOf(each)));
@@ -331,6 +359,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 8.1.
      */
+    @Transforming
     default \<V, R extends Collection\<V>\> R flatCollect(<name>ToObjectFunction\<? extends Iterable\<V>\> function, R target)
     {
         this.each(each ->
@@ -364,30 +393,35 @@ public interface <name>Iterable extends PrimitiveIterable
 
     <collectPrimitive("Double")>
 
+    @Finding
     <type> detectIfNone(<name>Predicate predicate, <type> ifNone);
 
     /**
      * Returns a count of the number of elements in the <name>Iterable that return true for the
      * specified predicate.
      */
+    @Counting
     int count(<name>Predicate predicate);
 
     /**
      * Returns true if any of the elements in the <name>Iterable return true for the
      * specified predicate, otherwise returns false.
      */
+    @Testing
     boolean anySatisfy(<name>Predicate predicate);
 
     /**
      * Returns true if all of the elements in the <name>Iterable return true for the
      * specified predicate, otherwise returns false.
      */
+    @Testing
     boolean allSatisfy(<name>Predicate predicate);
 
     /**
      * Returns true if none of the elements in the <name>Iterable return true for the
      * specified predicate, otherwise returns false.
      */
+    @Testing
     default boolean noneSatisfy(<name>Predicate predicate)
     {
         return !this.anySatisfy(predicate);
@@ -396,23 +430,28 @@ public interface <name>Iterable extends PrimitiveIterable
     /**
      * Converts the <name>Iterable to a new Mutable<name>List.
      */
+    @Converting
     Mutable<name>List toList();
 
     /**
      * Converts the <name>Iterable to a new Mutable<name>Set.
      */
+    @Converting
     Mutable<name>Set toSet();
 
     /**
      * Converts the <name>Iterable to a new Mutable<name>Bag.
      */
+    @Converting
     Mutable<name>Bag toBag();
 
     /**
      * Returns a Lazy<name>Iterable adapter wrapping the source <name>Iterable.
      */
+    @Iterating
     Lazy<name>Iterable asLazy();
 
+    @Aggregating
     \<T> T injectInto(T injectedValue, Object<name>ToObjectFunction\<? super T, ? extends T> function);
 
     <injectIntoPrimitive("Boolean", "boolean")>
@@ -436,6 +475,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 10.0
      */
+    @Aggregating
     default <(wideType.(type))> reduceIfEmpty(<(wideName.(type))><name>To<(wideName.(type))>Function accumulator, <(wideType.(type))> defaultValue)
     {
         if (this.isEmpty())
@@ -453,6 +493,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 10.0
      */
+    @Aggregating
     default <(wideType.(type))> reduce(<(wideName.(type))><name>To<(wideName.(type))>Function accumulator)
     {
         boolean[] seenOne = new boolean[1];
@@ -489,6 +530,7 @@ public interface <name>Iterable extends PrimitiveIterable
      *
      * @since 9.2
      */
+    @Grouping
     default RichIterable\<<name>Iterable> chunk(int size)
     {
         throw new UnsupportedOperationException("Default method to prevent breaking backwards compatibility");
@@ -516,6 +558,7 @@ allMethods() ::= <<
 /**
  * @since 8.0
  */
+@Aggregating
 default <(wideStatistics.(type))> summaryStatistics()
 {
     <(wideStatistics.(type))> stats = new <(wideStatistics.(type))>();
@@ -523,19 +566,25 @@ default <(wideStatistics.(type))> summaryStatistics()
     return stats;
 }
 
+@Finding
 <type> max();
 
+@Finding
 <type> maxIfEmpty(<type> defaultValue);
 
+@Finding
 <type> min();
 
+@Finding
 <type> minIfEmpty(<type> defaultValue);
 
+@Aggregating
 double average();
 
 /**
  * @since 9.0
  */
+@Aggregating
 default double averageIfEmpty(double defaultValue)
 {
     if (this.isEmpty())
@@ -545,11 +594,13 @@ default double averageIfEmpty(double defaultValue)
     return this.average();
 }
 
+@Aggregating
 double median();
 
 /**
  * @since 9.0
  */
+@Aggregating
 default double medianIfEmpty(double defaultValue)
 {
     if (this.isEmpty())
@@ -559,13 +610,16 @@ default double medianIfEmpty(double defaultValue)
     return this.median();
 }
 
+@Converting
 <type>[] toSortedArray();
 
+@Converting
 Mutable<name>List toSortedList();
 
 /**
  * Converts the collection to a Mutable<name>List implementation sorted using the provided comparator.
  */
+@Converting
 default Mutable<name>List toSortedList(<name>Comparator comparator)
 {
     return this.toList().sortThis(comparator);
@@ -575,6 +629,7 @@ default Mutable<name>List toSortedList(<name>Comparator comparator)
  * Converts the collection to a Mutable<name>ListImplementation sorted based on the natural order of the key returned
  * by {@code function}.
  */
+@Converting
 default \<T> Mutable<name>List toSortedListBy(<name>ToObjectFunction\<T> function)
 {
     return this.toList().sortThisBy(function);
@@ -584,6 +639,7 @@ default \<T> Mutable<name>List toSortedListBy(<name>ToObjectFunction\<T> functio
  * Converts the collection to a Mutable<name>List implementation, which is sorted based on the key returned by
  * {@code function} using the provided {@code comparator}.
  */
+@Converting
 default \<T> Mutable<name>List toSortedListBy(<name>ToObjectFunction\<T> function, Comparator\<? super T> comparator)
 {
     return this.toList().sortThisBy(function, comparator);
@@ -642,6 +698,7 @@ injectIntoPrimitive(toName, toType) ::= <<
  *
  * @since 11.1
  */
+@Aggregating
 default <toType> injectInto<toName>(<toType> injectedValue, <toName><name>To<toName>Function function)
 {
     <toType>[] result = new <toType>[1];
@@ -661,6 +718,7 @@ collectPrimitive(toName) ::= <<
  *
  * @since 8.1.
  */
+@Transforming
 default \<R extends Mutable<toName>Collection> R collect<toName>(<name>To<toName>Function function, R target)
 {
     this.each(each -> target.add(function.valueOf(each)));
