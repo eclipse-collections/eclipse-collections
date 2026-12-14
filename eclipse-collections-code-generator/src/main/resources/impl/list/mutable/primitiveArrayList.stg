@@ -419,17 +419,8 @@ public class <name>ArrayList extends Abstract<name>Iterable
             }
         }
         boolean changed = currentFilledIndex \< this.size;
-        this.wipeAndResetTheEnd(currentFilledIndex);
+        this.size = currentFilledIndex;
         return changed;
-    }
-
-    private void wipeAndResetTheEnd(int newCurrentFilledIndex)
-    {
-        for (int i = newCurrentFilledIndex; i \< this.size; i++)
-        {
-            this.items[i] = <zero.(type)>;
-        }
-        this.size = newCurrentFilledIndex;
     }
 
     @Override
