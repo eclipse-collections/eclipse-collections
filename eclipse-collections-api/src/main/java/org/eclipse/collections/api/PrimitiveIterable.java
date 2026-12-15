@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Goldman Sachs.
+ * Copyright (c) 2026 Goldman Sachs and others.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * and Eclipse Distribution License v. 1.0 which accompany this distribution.
@@ -10,9 +10,32 @@
 
 package org.eclipse.collections.api;
 
+import org.eclipse.collections.api.annotation.category.Converting;
+import org.eclipse.collections.api.annotation.category.Counting;
+import org.eclipse.collections.api.annotation.category.Testing;
+
 /**
  * PrimitiveIterable includes API that is common to all primitive collections.
  *
+ * The methods in PrimitiveIterable are organized into method categories via category annotations.
+ * Links are provided below as a convenience to help discover specific methods in Javadoc.
+ *
+ * <ul>
+ * <li><b>Converting 🔌</b>
+ * <ul><li>
+ * {@link #appendString(Appendable)}, {@link #appendString(Appendable, String)},
+ * {@link #appendString(Appendable, String, String, String)}, {@link #makeString()}, {@link #makeString(String)},
+ * {@link #makeString(String, String, String)}, {@link #toString()}
+ * </li></ul>
+ * <li><b>Counting 🔢</b>
+ * <ul><li>
+ * {@link #size()}
+ * </li></ul>
+ * <li><b>Testing 🧪</b>
+ * <ul><li>
+ * {@link #isEmpty()}, {@link #notEmpty()}
+ * </li></ul>
+ * </ul>
  * @since 3.0
  */
 public interface PrimitiveIterable
@@ -22,6 +45,7 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Counting
     int size();
 
     /**
@@ -29,6 +53,7 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Testing
     default boolean isEmpty()
     {
         return this.size() == 0;
@@ -39,6 +64,7 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Testing
     default boolean notEmpty()
     {
         return this.size() != 0;
@@ -57,6 +83,7 @@ public interface PrimitiveIterable
      * @return a string representation of this PrimitiveIterable
      * @see java.util.AbstractCollection#toString()
      */
+    @Converting
     @Override
     String toString();
 
@@ -67,6 +94,7 @@ public interface PrimitiveIterable
      * @return a string representation of this collection.
      * @since 3.0
      */
+    @Converting
     default String makeString()
     {
         return this.makeString(", ");
@@ -79,6 +107,7 @@ public interface PrimitiveIterable
      * @return a string representation of this collection.
      * @since 3.0
      */
+    @Converting
     default String makeString(String separator)
     {
         return this.makeString("", separator, "");
@@ -91,6 +120,7 @@ public interface PrimitiveIterable
      * @return a string representation of this collection.
      * @since 3.0
      */
+    @Converting
     default String makeString(String start, String separator, String end)
     {
         Appendable stringBuilder = new StringBuilder();
@@ -104,6 +134,7 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Converting
     default void appendString(Appendable appendable)
     {
         this.appendString(appendable, ", ");
@@ -115,6 +146,7 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Converting
     default void appendString(Appendable appendable, String separator)
     {
         this.appendString(appendable, "", separator, "");
@@ -126,5 +158,6 @@ public interface PrimitiveIterable
      *
      * @since 3.0
      */
+    @Converting
     void appendString(Appendable appendable, String start, String separator, String end);
 }
