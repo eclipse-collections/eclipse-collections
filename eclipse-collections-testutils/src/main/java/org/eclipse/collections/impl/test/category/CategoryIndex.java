@@ -118,7 +118,7 @@ public final class CategoryIndex
     /**
      * The categorized methods grouped by category.
      */
-    ImmutableSetMultimap<MethodCategory, Method> categoryMethods()
+    public ImmutableSetMultimap<MethodCategory, Method> categoryMethods()
     {
         return this.categories;
     }
