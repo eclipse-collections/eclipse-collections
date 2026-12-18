@@ -13,6 +13,7 @@ package org.eclipse.collections.api.annotation.category;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
+import org.eclipse.collections.api.ParallelIterable;
 import org.eclipse.collections.api.PrimitiveIterable;
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.list.ImmutableList;
@@ -50,6 +51,7 @@ final class CategoryTestSources
                 Arguments.of(ImmutableList.class, sourcePath(API_SOURCE_ROOT, ImmutableList.class)),
                 Arguments.of(ListIterable.class, sourcePath(API_SOURCE_ROOT, ListIterable.class)),
                 Arguments.of(PrimitiveIterable.class, sourcePath(API_SOURCE_ROOT, PrimitiveIterable.class)),
+                Arguments.of(ParallelIterable.class, sourcePath(API_SOURCE_ROOT, ParallelIterable.class)),
                 Arguments.of(Iterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, Iterate.class)));
     }
 
