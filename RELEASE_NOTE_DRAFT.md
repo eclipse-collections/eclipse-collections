@@ -1,6 +1,7 @@
 # Unrreleased
 
 ## Bug Fixes
+* Fixed `ImmutableArrayStack.pop(int)` and `peekAndPop(int)` when removing multiple elements from a legacy stack. ([#978](https://github.com/eclipse-collections/eclipse-collections/issues/978))
 * Fixed `SynchronizedMutableMap` (and `SynchronizedBiMap`, `SynchronizedSortedMap`) so that `computeIfAbsent`, `computeIfPresent`, `compute`, `replaceAll`, and `putIfAbsent` hold the lock across the entire operation. The Java default implementations were not atomic because they invoked `get()` and `put()` as two separate synchronized calls. ([#147](https://github.com/eclipse-collections/eclipse-collections/issues/147), [#500](https://github.com/eclipse-collections/eclipse-collections/issues/500))
 * Fixed `ObjectBooleanHashMap` and `ObjectBooleanHashMapWithHashingStrategy` so that their `keysView()` iterators return `null` instead of an internal sentinel object for a null key. ([#2001](https://github.com/eclipse-collections/eclipse-collections/pull/2001))
 
@@ -26,6 +27,7 @@
   * `RichIterable`
 
 ## Tests
+* Run the immutable stack tests against the legacy `ImmutableArrayStack` and the current factory implementations. ([#978](https://github.com/eclipse-collections/eclipse-collections/issues/978))
 * Upgrade to JUnit 6
 * Added tests and utilities to verify category annotations and javadoc category indexes.
 
