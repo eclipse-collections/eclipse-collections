@@ -664,7 +664,7 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
                                 <exclude>**/GenerateMojo.java</exclude>
                                 <exclude>**/EclipseCollectionsCodeGenerator.java</exclude>
                                 <exclude>**/Primitive.java</exclude>
-                                <exclude>**/IntegerOrStringRenderer.java</exclude>
+                                <exclude>**/DelegatingStringRenderer.java</exclude>
                                 <exclude>**/jmh/**/*.java</exclude>
                             </excludes>
                         </configuration>
