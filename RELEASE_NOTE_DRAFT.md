@@ -11,18 +11,26 @@
 * Improved Javadoc for 'Sets' factory class ([#782](https://github.com/eclipse-collections/eclipse-collections/issues/782))
 * Rewritten the category index for `RichIterable`
 * Added Javadoc category index to:
+  * `ImmutableCollection`
   * `ImmutableList`
   * `Iterate`
   * `ListIterable`
+  * `MutableCollection`
   * `MutableList`
+  * `ParallelIterable`
+  * `PrimitiveIterable`
 
 ## API Changes
 * Added category annotations package
 * Added category annotations to:
+  * `ImmutableCollection`
   * `ImmutableList`
   * `Iterate`
   * `ListIterable`
+  * `MutableCollection`
   * `MutableList`
+  * `ParallelIterable`
+  * `PrimitiveIterable`
   * `RichIterable`
 
 ## Tests

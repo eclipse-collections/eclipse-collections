@@ -13,6 +13,14 @@ package org.eclipse.collections.api.collection;
 import java.util.Collection;
 
 import org.eclipse.collections.api.RichIterable;
+import org.eclipse.collections.api.annotation.category.Aggregating;
+import org.eclipse.collections.api.annotation.category.Converting;
+import org.eclipse.collections.api.annotation.category.Counting;
+import org.eclipse.collections.api.annotation.category.Filtering;
+import org.eclipse.collections.api.annotation.category.Grouping;
+import org.eclipse.collections.api.annotation.category.Iterating;
+import org.eclipse.collections.api.annotation.category.Mutating;
+import org.eclipse.collections.api.annotation.category.Transforming;
 import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.block.function.Function0;
@@ -66,17 +74,68 @@ import org.eclipse.collections.api.tuple.Twin;
  * Set (toSet), and to a Map (toMap).
  * <p>
  * There are several extensions to MutableCollection, including MutableList, MutableSet, and MutableBag.
+ * <p>
+ * The methods in MutableCollection are organized into method categories via category annotations.
+ * Links are provided below as a convenience to help discover specific methods in Javadoc.
+ *
+ * <ul>
+ * <li><b>Aggregating 📊</b>
+ * <ul><li>
+ * {@link #aggregateBy(Function, Function0, Function2)}, {@link #aggregateInPlaceBy(Function, Function0, Procedure2)},
+ * {@link #injectIntoWith(Object, Function3, Object)}, {@link #reduceBy(Function, Function2)},
+ * {@link #sumByDouble(Function, DoubleFunction)}, {@link #sumByFloat(Function, FloatFunction)},
+ * {@link #sumByInt(Function, IntFunction)}, {@link #sumByLong(Function, LongFunction)}
+ * </li></ul>
+ * <li><b>Converting 🔌</b>
+ * <ul><li>
+ * {@link #newEmpty()}, {@link #toArray()}, {@link #toArray(Object[])}, {@link #toImmutable()}
+ * </li></ul>
+ * <li><b>Counting 🔢</b>
+ * <ul><li>
+ * {@link #countBy(Function)}, {@link #countByEach(Function)}, {@link #countByWith(Function2, Object)}
+ * </li></ul>
+ * <li><b>Filtering 🚰</b>
+ * <ul><li>
+ * {@link #partition(Predicate)}, {@link #partitionWith(Predicate2, Object)}, {@link #reject(Predicate)},
+ * {@link #rejectWith(Predicate2, Object)}, {@link #select(Predicate)}, {@link #selectAndRejectWith(Predicate2, Object)},
+ * {@link #selectInstancesOf(Class)}, {@link #selectWith(Predicate2, Object)}
+ * </li></ul>
+ * <li><b>Grouping 🏘️</b>
+ * <ul><li>
+ * {@link #groupBy(Function)}, {@link #groupByEach(Function)}, {@link #groupByUniqueKey(Function)}
+ * </li></ul>
+ * <li><b>Iterating 🔄</b>
+ * <ul><li>
+ * {@link #asSynchronized()}, {@link #asUnmodifiable()}, {@link #tap(Procedure)}
+ * </li></ul>
+ * <li><b>Mutating 🧬</b>
+ * <ul><li>
+ * {@link #addAllIterable(Iterable)}, {@link #removeAllIterable(Iterable)}, {@link #removeIf(Predicate)},
+ * {@link #removeIfWith(Predicate2, Object)}, {@link #retainAllIterable(Iterable)}, {@link #with(Object)},
+ * {@link #withAll(Iterable)}, {@link #without(Object)}, {@link #withoutAll(Iterable)}
+ * </li></ul>
+ * <li><b>Transforming 🦋</b>
+ * <ul><li>
+ * {@link #collect(Function)}, {@link #collectBoolean(BooleanFunction)}, {@link #collectByte(ByteFunction)},
+ * {@link #collectChar(CharFunction)}, {@link #collectDouble(DoubleFunction)}, {@link #collectFloat(FloatFunction)},
+ * {@link #collectIf(Predicate, Function)}, {@link #collectInt(IntFunction)}, {@link #collectLong(LongFunction)},
+ * {@link #collectShort(ShortFunction)}, {@link #collectWith(Function2, Object)}, {@link #flatCollect(Function)},
+ * {@link #flatCollectWith(Function2, Object)}, {@link #zip(Iterable)}, {@link #zipWithIndex()}
+ * </li></ul>
+ * </ul>
  */
 public interface MutableCollection<T>
         extends Collection<T>, RichIterable<T>
 {
     @Override
+    @Converting
     default Object[] toArray()
     {
         return RichIterable.super.toArray();
     }
 
     @Override
+    @Converting
     default <T1> T1[] toArray(T1[] a)
     {
         return RichIterable.super.toArray(a);
@@ -101,6 +160,7 @@ public interface MutableCollection<T>
      *
      * @see #add(Object)
      */
+    @Mutating
     MutableCollection<T> with(T element);
 
     /**
@@ -122,6 +182,7 @@ public interface MutableCollection<T>
      *
      * @see #remove(Object)
      */
+    @Mutating
     MutableCollection<T> without(T element);
 
     /**
@@ -141,6 +202,7 @@ public interface MutableCollection<T>
      *
      * @see #addAll(Collection)
      */
+    @Mutating
     MutableCollection<T> withAll(Iterable<? extends T> elements);
 
     /**
@@ -160,6 +222,7 @@ public interface MutableCollection<T>
      *
      * @see #removeAll(Collection)
      */
+    @Mutating
     MutableCollection<T> withoutAll(Iterable<? extends T> elements);
 
     /**
@@ -167,9 +230,11 @@ public interface MutableCollection<T>
      * this method will return a new empty FastList. If the class of this instance is immutable or fixed size (i.e.
      * SingletonList) then a mutable alternative to the class will be provided.
      */
+    @Converting
     MutableCollection<T> newEmpty();
 
     @Override
+    @Iterating
     MutableCollection<T> tap(Procedure<? super T> procedure);
 
     /**
@@ -181,6 +246,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     MutableCollection<T> select(Predicate<? super T> predicate);
 
     /**
@@ -192,6 +258,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     <P> MutableCollection<T> selectWith(Predicate2<? super T, ? super P> predicate, P parameter);
 
     /**
@@ -208,6 +275,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     MutableCollection<T> reject(Predicate<? super T> predicate);
 
     /**
@@ -219,6 +287,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     <P> MutableCollection<T> rejectWith(Predicate2<? super T, ? super P> predicate, P parameter);
 
     /**
@@ -231,6 +300,7 @@ public interface MutableCollection<T>
      * @deprecated since 6.0 use {@link RichIterable#partitionWith(Predicate2, Object)} instead.
      */
     @Deprecated
+    @Filtering
     <P> Twin<MutableList<T>> selectAndRejectWith(Predicate2<? super T, ? super P> predicate, P parameter);
 
     /**
@@ -242,6 +312,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     PartitionMutableCollection<T> partition(Predicate<? super T> predicate);
 
     /**
@@ -253,6 +324,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Filtering
     <P> PartitionMutableCollection<T> partitionWith(Predicate2<? super T, ? super P> predicate, P parameter);
 
     /**
@@ -266,6 +338,7 @@ public interface MutableCollection<T>
      * @since 2.0
      */
     @Override
+    @Filtering
     <S> MutableCollection<S> selectInstancesOf(Class<S> clazz);
 
     /**
@@ -275,6 +348,7 @@ public interface MutableCollection<T>
      * return lastNames.<b>removeIf</b>(Predicates.isNull());
      * </pre>
      */
+    @Mutating
     boolean removeIf(Predicate<? super T> predicate);
 
     /**
@@ -284,6 +358,7 @@ public interface MutableCollection<T>
      * return lastNames.<b>removeIfWith</b>(Predicates2.isNull(), null);
      * </pre>
      */
+    @Mutating
     <P> boolean removeIfWith(Predicate2<? super T, ? super P> predicate, P parameter);
 
     /**
@@ -296,6 +371,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     <V> MutableCollection<V> collect(Function<? super T, ? extends V> function);
 
     /**
@@ -307,6 +383,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableBooleanCollection collectBoolean(BooleanFunction<? super T> booleanFunction)
     {
         return this.collectBoolean(booleanFunction, BooleanLists.mutable.withInitialCapacity(this.size()));
@@ -321,6 +398,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableByteCollection collectByte(ByteFunction<? super T> byteFunction)
     {
         return this.collectByte(byteFunction, ByteLists.mutable.withInitialCapacity(this.size()));
@@ -335,6 +413,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableCharCollection collectChar(CharFunction<? super T> charFunction)
     {
         return this.collectChar(charFunction, CharLists.mutable.withInitialCapacity(this.size()));
@@ -349,6 +428,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableDoubleCollection collectDouble(DoubleFunction<? super T> doubleFunction)
     {
         return this.collectDouble(doubleFunction, DoubleLists.mutable.withInitialCapacity(this.size()));
@@ -363,6 +443,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableFloatCollection collectFloat(FloatFunction<? super T> floatFunction)
     {
         return this.collectFloat(floatFunction, FloatLists.mutable.withInitialCapacity(this.size()));
@@ -377,6 +458,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableIntCollection collectInt(IntFunction<? super T> intFunction)
     {
         return this.collectInt(intFunction, IntLists.mutable.withInitialCapacity(this.size()));
@@ -391,6 +473,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableLongCollection collectLong(LongFunction<? super T> longFunction)
     {
         return this.collectLong(longFunction, LongLists.mutable.withInitialCapacity(this.size()));
@@ -405,6 +488,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     default MutableShortCollection collectShort(ShortFunction<? super T> shortFunction)
     {
         return this.collectShort(shortFunction, ShortLists.mutable.withInitialCapacity(this.size()));
@@ -419,6 +503,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     <P, V> MutableCollection<V> collectWith(Function2<? super T, ? super P, ? extends V> function, P parameter);
 
     /**
@@ -431,6 +516,7 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Transforming
     <V> MutableCollection<V> collectIf(Predicate<? super T> predicate, Function<? super T, ? extends V> function);
 
     /**
@@ -448,12 +534,14 @@ public interface MutableCollection<T>
      * @since 1.0
      */
     @Override
+    @Transforming
     <V> MutableCollection<V> flatCollect(Function<? super T, ? extends Iterable<V>> function);
 
     /**
      * @since 9.2
      */
     @Override
+    @Transforming
     default <P, V> MutableCollection<V> flatCollectWith(Function2<? super T, ? super P, ? extends Iterable<V>> function, P parameter)
     {
         return this.flatCollect(each -> function.apply(each, parameter));
@@ -467,6 +555,7 @@ public interface MutableCollection<T>
      *
      * @see #injectInto(Object, Function2)
      */
+    @Aggregating
     <IV, P> IV injectIntoWith(
             IV injectValue,
             Function3<? super IV, ? super T, ? super P, ? extends IV> function,
@@ -482,6 +571,7 @@ public interface MutableCollection<T>
      * @see java.util.Collections#unmodifiableCollection(Collection)
      * @since 1.0
      */
+    @Iterating
     MutableCollection<T> asUnmodifiable();
 
     /**
@@ -508,6 +598,7 @@ public interface MutableCollection<T>
      * @see java.util.Collections#synchronizedCollection(Collection)
      * @since 1.0
      */
+    @Iterating
     MutableCollection<T> asSynchronized();
 
     /**
@@ -515,24 +606,30 @@ public interface MutableCollection<T>
      *
      * @since 1.0
      */
+    @Converting
     ImmutableCollection<T> toImmutable();
 
     @Override
+    @Aggregating
     <V> MutableObjectLongMap<V> sumByInt(Function<? super T, ? extends V> groupBy, IntFunction<? super T> function);
 
     @Override
+    @Aggregating
     <V> MutableObjectDoubleMap<V> sumByFloat(Function<? super T, ? extends V> groupBy, FloatFunction<? super T> function);
 
     @Override
+    @Aggregating
     <V> MutableObjectLongMap<V> sumByLong(Function<? super T, ? extends V> groupBy, LongFunction<? super T> function);
 
     @Override
+    @Aggregating
     <V> MutableObjectDoubleMap<V> sumByDouble(Function<? super T, ? extends V> groupBy, DoubleFunction<? super T> function);
 
     /**
      * @since 9.0
      */
     @Override
+    @Counting
     default <V> MutableBag<V> countBy(Function<? super T, ? extends V> function)
     {
         return this.asLazy().<V>collect(function).toBag();
@@ -542,6 +639,7 @@ public interface MutableCollection<T>
      * @since 9.0
      */
     @Override
+    @Counting
     default <V, P> MutableBag<V> countByWith(Function2<? super T, ? super P, ? extends V> function, P parameter)
     {
         return this.asLazy().<P, V>collectWith(function, parameter).toBag();
@@ -551,6 +649,7 @@ public interface MutableCollection<T>
      * @since 10.0.0
      */
     @Override
+    @Counting
     default <V> MutableBag<V> countByEach(Function<? super T, ? extends Iterable<V>> function)
     {
         return this.asLazy().flatCollect(function).toBag();
@@ -565,12 +664,15 @@ public interface MutableCollection<T>
      * </pre>
      */
     @Override
+    @Grouping
     <V> MutableMultimap<V, T> groupBy(Function<? super T, ? extends V> function);
 
     @Override
+    @Grouping
     <V> MutableMultimap<V, T> groupByEach(Function<? super T, ? extends Iterable<V>> function);
 
     @Override
+    @Grouping
     default <V> MutableMap<V, T> groupByUniqueKey(Function<? super T, ? extends V> function)
     {
         return this.groupByUniqueKey(function, Maps.mutable.withInitialCapacity(this.size()));
@@ -581,6 +683,7 @@ public interface MutableCollection<T>
      */
     @Override
     @Deprecated
+    @Transforming
     <S> MutableCollection<Pair<T, S>> zip(Iterable<S> that);
 
     /**
@@ -588,27 +691,32 @@ public interface MutableCollection<T>
      */
     @Override
     @Deprecated
+    @Transforming
     MutableCollection<Pair<T, Integer>> zipWithIndex();
 
     /**
      * @see #addAll(Collection)
      * @since 1.0
      */
+    @Mutating
     boolean addAllIterable(Iterable<? extends T> iterable);
 
     /**
      * @see #removeAll(Collection)
      * @since 1.0
      */
+    @Mutating
     boolean removeAllIterable(Iterable<?> iterable);
 
     /**
      * @see #retainAll(Collection)
      * @since 1.0
      */
+    @Mutating
     boolean retainAllIterable(Iterable<?> iterable);
 
     @Override
+    @Aggregating
     default <K, V> MutableMap<K, V> aggregateInPlaceBy(
             Function<? super T, ? extends K> groupBy,
             Function0<? extends V> zeroValueFactory,
@@ -625,6 +733,7 @@ public interface MutableCollection<T>
     }
 
     @Override
+    @Aggregating
     default <K, V> MutableMap<K, V> aggregateBy(
             Function<? super T, ? extends K> groupBy,
             Function0<? extends V> zeroValueFactory,
@@ -638,6 +747,7 @@ public interface MutableCollection<T>
     }
 
     @Override
+    @Aggregating
     default <K> MutableMapIterable<K, T> reduceBy(
             Function<? super T, ? extends K> groupBy,
             Function2<? super T, ? super T, ? extends T> reduceFunction)
