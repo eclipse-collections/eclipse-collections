@@ -16,6 +16,12 @@ import org.stringtemplate.v4.AttributeRenderer;
 import org.stringtemplate.v4.NumberRenderer;
 import org.stringtemplate.v4.StringRenderer;
 
+/**
+ * Formats string values as integers when possible, falling back to plain strings otherwise.
+ *
+ * @deprecated since 14.0.0, replaced by {@link DelegatingStringRenderer}.
+ */
+@Deprecated(forRemoval = true, since = "14.0.0")
 public class IntegerOrStringRenderer implements AttributeRenderer<Object>
 {
     private final AttributeRenderer<Object> numberRenderer = new NumberRenderer();

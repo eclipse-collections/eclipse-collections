@@ -20,8 +20,8 @@ import java.util.Objects;
 import java.util.zip.CRC32;
 
 import org.eclipse.collections.codegenerator.model.Primitive;
+import org.eclipse.collections.codegenerator.tools.DelegatingStringRenderer;
 import org.eclipse.collections.codegenerator.tools.FileUtils;
-import org.eclipse.collections.codegenerator.tools.IntegerOrStringRenderer;
 import org.stringtemplate.v4.ST;
 import org.stringtemplate.v4.STErrorListener;
 import org.stringtemplate.v4.STGroupFile;
@@ -71,7 +71,7 @@ public class EclipseCollectionsCodeGenerator
             STErrorListener stErrorListener = new LoggingErrorListener(this.errorListener, url);
 
             templateFile.setListener(stErrorListener);
-            templateFile.registerRenderer(String.class, new IntegerOrStringRenderer());
+            templateFile.registerRenderer(String.class, new DelegatingStringRenderer());
 
             File targetPath = this.constructTargetPath(templateFile);
             FileUtils.createDirectory(targetPath);

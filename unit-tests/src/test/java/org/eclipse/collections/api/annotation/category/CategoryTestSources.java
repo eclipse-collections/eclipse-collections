@@ -10,7 +10,12 @@
 
 package org.eclipse.collections.api.annotation.category;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.stream.Stream;
 
 import org.eclipse.collections.api.InternalIterable;
@@ -20,6 +25,7 @@ import org.eclipse.collections.api.PrimitiveIterable;
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.collection.ImmutableCollection;
 import org.eclipse.collections.api.collection.MutableCollection;
+import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
@@ -41,44 +47,98 @@ final class CategoryTestSources
 {
     private static final Path API_SOURCE_ROOT = Path.of("..", "eclipse-collections-api", "src", "main", "java");
     private static final Path COLLECTIONS_SOURCE_ROOT = Path.of("..", "eclipse-collections", "src", "main", "java");
+    private static final Path GENERATED_SOURCE_ROOT =
+            Path.of("..", "eclipse-collections-api", "target", "generated-sources", "java");
 
     private CategoryTestSources()
     {
         throw new AssertionError("Suppress default constructor for noninstantiability");
     }
 
-    static Stream<Arguments> all()
+    static ImmutableList<Arguments> all()
     {
-        return Stream.concat(automatic(), manual());
+        return CategoryTestSources.automatic().newWithAll(CategoryTestSources.manual());
     }
 
-    static Stream<Arguments> automatic()
+    static ImmutableList<Arguments> automatic()
     {
-        return Stream.of(
-                Arguments.of(MutableCollection.class, sourcePath(API_SOURCE_ROOT, MutableCollection.class)),
-                Arguments.of(ImmutableCollection.class, sourcePath(API_SOURCE_ROOT, ImmutableCollection.class)),
-                Arguments.of(MutableList.class, sourcePath(API_SOURCE_ROOT, MutableList.class)),
-                Arguments.of(ImmutableList.class, sourcePath(API_SOURCE_ROOT, ImmutableList.class)),
-                Arguments.of(ListIterable.class, sourcePath(API_SOURCE_ROOT, ListIterable.class)),
-                Arguments.of(MutableSet.class, sourcePath(API_SOURCE_ROOT, MutableSet.class)),
-                Arguments.of(ImmutableSet.class, sourcePath(API_SOURCE_ROOT, ImmutableSet.class)),
-                Arguments.of(SetIterable.class, sourcePath(API_SOURCE_ROOT, SetIterable.class)),
-                Arguments.of(PrimitiveIterable.class, sourcePath(API_SOURCE_ROOT, PrimitiveIterable.class)),
-                Arguments.of(ParallelIterable.class, sourcePath(API_SOURCE_ROOT, ParallelIterable.class)),
-                Arguments.of(InternalIterable.class, sourcePath(API_SOURCE_ROOT, InternalIterable.class)),
-                Arguments.of(LazyIterable.class, sourcePath(API_SOURCE_ROOT, LazyIterable.class)),
-                Arguments.of(Iterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, Iterate.class)),
-                Arguments.of(LazyIterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, LazyIterate.class)));
+        ImmutableList<Arguments> apiSources = Lists.immutable.with(
+                        MutableCollection.class,
+                        ImmutableCollection.class,
+                        MutableList.class,
+                        ImmutableList.class,
+                        ListIterable.class,
+                        MutableSet.class,
+                        ImmutableSet.class,
+                        SetIterable.class,
+                        PrimitiveIterable.class,
+                        ParallelIterable.class,
+                        InternalIterable.class,
+                        LazyIterable.class)
+                .collectWith(CategoryTestSources::source, API_SOURCE_ROOT);
+        ImmutableList<Arguments> collectionSources = Lists.immutable.with(
+                        Iterate.class,
+                        LazyIterate.class)
+                .collectWith(CategoryTestSources::source, COLLECTIONS_SOURCE_ROOT);
+        ImmutableList<Arguments> generatedSources =
+                CategoryTestSources.generatedImplementationsOf(PrimitiveIterable.class);
+        return Lists.mutable.withAll(apiSources)
+                .withAll(collectionSources)
+                .withAll(generatedSources)
+                .toImmutableList();
     }
 
-    static Stream<Arguments> manual()
+    static ImmutableList<Arguments> manual()
     {
-        return Stream.of(
-                Arguments.of(RichIterable.class, sourcePath(API_SOURCE_ROOT, RichIterable.class)));
+        return Lists.immutable.with(CategoryTestSources.source(RichIterable.class, API_SOURCE_ROOT));
     }
 
-    private static Path sourcePath(Path sourceRoot, Class<?> type)
+    private static ImmutableList<Arguments> generatedImplementationsOf(Class<?> type)
     {
-        return sourceRoot.resolve(type.getName().replace('.', '/') + ".java");
+        // Assumes implementations are in the same package as the type, but in the generated source tree.
+        Path packageDirectory = GENERATED_SOURCE_ROOT.resolve(type.getPackageName().replace('.', '/'));
+        try (Stream<Path> generatedSources = Files.list(packageDirectory))
+        {
+            return Lists.immutable.fromStream(generatedSources)
+                    .collectIf(CategoryTestSources::javaFiles, CategoryTestSources::loadClass)
+                    .selectWith(CategoryTestSources::directlyImplements, type)
+                    .collectWith(CategoryTestSources::source, GENERATED_SOURCE_ROOT);
+        }
+        catch (IOException exception)
+        {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    private static boolean javaFiles(Path path)
+    {
+        return path.getFileName().toString().endsWith(".java");
+    }
+
+    private static Class<?> loadClass(Path sourcePath)
+    {
+        String relativeName = GENERATED_SOURCE_ROOT.relativize(sourcePath).toString();
+        String className = relativeName
+                .substring(0, relativeName.length() - ".java".length())
+                .replace(File.separatorChar, '.');
+        try
+        {
+            return Class.forName(className, false, CategoryTestSources.class.getClassLoader());
+        }
+        catch (ClassNotFoundException exception)
+        {
+            throw new AssertionError("Could not load generated class " + className, exception);
+        }
+    }
+
+    private static boolean directlyImplements(Class<?> candidate, Class<?> type)
+    {
+        return !candidate.equals(type)
+                && (type.equals(candidate.getSuperclass()) || Arrays.asList(candidate.getInterfaces()).contains(type));
+    }
+
+    private static Arguments source(Class<?> type, Path sourceRoot)
+    {
+        return Arguments.of(type, sourceRoot.resolve(type.getName().replace('.', '/') + ".java"));
     }
 }
