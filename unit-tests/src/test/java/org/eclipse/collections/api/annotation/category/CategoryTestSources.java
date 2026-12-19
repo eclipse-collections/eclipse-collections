@@ -16,6 +16,8 @@ import java.util.stream.Stream;
 import org.eclipse.collections.api.ParallelIterable;
 import org.eclipse.collections.api.PrimitiveIterable;
 import org.eclipse.collections.api.RichIterable;
+import org.eclipse.collections.api.collection.ImmutableCollection;
+import org.eclipse.collections.api.collection.MutableCollection;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
@@ -47,6 +49,8 @@ final class CategoryTestSources
     static Stream<Arguments> automatic()
     {
         return Stream.of(
+                Arguments.of(MutableCollection.class, sourcePath(API_SOURCE_ROOT, MutableCollection.class)),
+                Arguments.of(ImmutableCollection.class, sourcePath(API_SOURCE_ROOT, ImmutableCollection.class)),
                 Arguments.of(MutableList.class, sourcePath(API_SOURCE_ROOT, MutableList.class)),
                 Arguments.of(ImmutableList.class, sourcePath(API_SOURCE_ROOT, ImmutableList.class)),
                 Arguments.of(ListIterable.class, sourcePath(API_SOURCE_ROOT, ListIterable.class)),
