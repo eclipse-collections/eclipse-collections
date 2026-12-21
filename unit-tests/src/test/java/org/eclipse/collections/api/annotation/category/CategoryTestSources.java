@@ -21,6 +21,9 @@ import org.eclipse.collections.api.collection.MutableCollection;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.api.list.ListIterable;
 import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.set.ImmutableSet;
+import org.eclipse.collections.api.set.MutableSet;
+import org.eclipse.collections.api.set.SetIterable;
 import org.eclipse.collections.impl.utility.Iterate;
 import org.junit.jupiter.params.provider.Arguments;
 
@@ -54,6 +57,9 @@ final class CategoryTestSources
                 Arguments.of(MutableList.class, sourcePath(API_SOURCE_ROOT, MutableList.class)),
                 Arguments.of(ImmutableList.class, sourcePath(API_SOURCE_ROOT, ImmutableList.class)),
                 Arguments.of(ListIterable.class, sourcePath(API_SOURCE_ROOT, ListIterable.class)),
+                Arguments.of(MutableSet.class, sourcePath(API_SOURCE_ROOT, MutableSet.class)),
+                Arguments.of(ImmutableSet.class, sourcePath(API_SOURCE_ROOT, ImmutableSet.class)),
+                Arguments.of(SetIterable.class, sourcePath(API_SOURCE_ROOT, SetIterable.class)),
                 Arguments.of(PrimitiveIterable.class, sourcePath(API_SOURCE_ROOT, PrimitiveIterable.class)),
                 Arguments.of(ParallelIterable.class, sourcePath(API_SOURCE_ROOT, ParallelIterable.class)),
                 Arguments.of(Iterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, Iterate.class)));

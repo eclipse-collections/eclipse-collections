@@ -13,25 +13,31 @@
 * Added Javadoc category index to:
   * `ImmutableCollection`
   * `ImmutableList`
+  * `ImmutableSet`
   * `Iterate`
   * `ListIterable`
   * `MutableCollection`
   * `MutableList`
+  * `MutableSet`
   * `ParallelIterable`
   * `PrimitiveIterable`
+  * `SetIterable`
 
 ## API Changes
 * Added category annotations package
 * Added category annotations to:
   * `ImmutableCollection`
   * `ImmutableList`
+  * `ImmutableSet`
   * `Iterate`
   * `ListIterable`
   * `MutableCollection`
   * `MutableList`
+  * `MutableSet`
   * `ParallelIterable`
   * `PrimitiveIterable`
   * `RichIterable`
+  * `SetIterable`
 
 ## Tests
 * Upgrade to JUnit 6
