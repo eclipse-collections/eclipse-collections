@@ -2002,6 +2002,7 @@ public final class ConcurrentHashMap<K, V>
             }
             if (this.resizers.get() > 0)
             {
+                boolean interrupted = false;
                 synchronized (this)
                 {
                     while (this.resizers.get() > 0)
@@ -2012,9 +2013,15 @@ public final class ConcurrentHashMap<K, V>
                         }
                         catch (InterruptedException e)
                         {
-                            // ignore
+                            // Keep waiting: the caller can't continue until every resizer is done.
+                            interrupted = true;
                         }
                     }
+                }
+                if (interrupted)
+                {
+                    // Restore the interrupt status that wait() cleared, so the caller still sees it.
+                    Thread.currentThread().interrupt();
                 }
             }
         }
