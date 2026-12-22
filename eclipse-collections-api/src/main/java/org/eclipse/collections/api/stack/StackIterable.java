@@ -125,6 +125,9 @@ public interface StackIterable<T> extends OrderedIterable<T>
     @Override
     StackIterable<T> distinct();
 
+    @Override
+    <V> StackIterable<T> distinctBy(Function<? super T, ? extends V> function);
+
     /**
      * Converts the stack to a MutableStack implementation.
      *

@@ -334,6 +334,7 @@ public interface ListIterable<T>
      * @see ListIterable#distinct(HashingStrategy)
      * @since 9.0
      */
+    @Override
     @Filtering
     <V> ListIterable<T> distinctBy(Function<? super T, ? extends V> function);
 

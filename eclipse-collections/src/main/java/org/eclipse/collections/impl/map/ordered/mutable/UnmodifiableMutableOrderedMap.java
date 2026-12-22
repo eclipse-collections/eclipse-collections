@@ -496,6 +496,12 @@ public class UnmodifiableMutableOrderedMap<K, V>
     }
 
     @Override
+    public <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        return this.delegate.distinctBy(function);
+    }
+
+    @Override
     public MutableList<V> select(Predicate<? super V> predicate)
     {
         return this.delegate.select(predicate);

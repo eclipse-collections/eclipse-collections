@@ -82,6 +82,9 @@ public interface ImmutableStack<T> extends StackIterable<T>
     ImmutableStack<T> distinct();
 
     @Override
+    <V> ImmutableStack<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     ImmutableStack<T> tap(Procedure<? super T> procedure);
 
     @Override

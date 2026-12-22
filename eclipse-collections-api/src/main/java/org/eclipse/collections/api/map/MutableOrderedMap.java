@@ -181,6 +181,21 @@ public interface MutableOrderedMap<K, V> extends OrderedMap<K, V>, MutableMapIte
     }
 
     @Override
+    default <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        MutableList<V> result = Lists.mutable.withInitialCapacity(this.size());
+        MutableSet<V1> seen = Sets.mutable.empty();
+        this.forEachValue(value ->
+        {
+            if (seen.add(function.valueOf(value)))
+            {
+                result.add(value);
+            }
+        });
+        return result;
+    }
+
+    @Override
     default int detectIndex(Predicate<? super V> predicate)
     {
         int index = 0;

@@ -108,6 +108,12 @@ public class EmptyLazyIterableTest
     }
 
     @Test
+    public void distinctBy()
+    {
+        assertSame(EmptyLazyIterable.getInstance(), EmptyLazyIterable.getInstance().distinctBy(Object::toString));
+    }
+
+    @Test
     public void detect()
     {
         assertNull(EmptyLazyIterable.getInstance().detect(e -> true));

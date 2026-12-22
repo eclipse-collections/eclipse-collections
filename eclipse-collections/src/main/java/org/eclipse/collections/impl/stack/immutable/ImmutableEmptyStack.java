@@ -761,6 +761,12 @@ final class ImmutableEmptyStack<T>
     }
 
     @Override
+    public <V> ImmutableStack<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this;
+    }
+
+    @Override
     public <S> boolean corresponds(OrderedIterable<S> other, Predicate2<? super T, ? super S> predicate)
     {
         throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".corresponds() not implemented yet");

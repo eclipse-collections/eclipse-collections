@@ -74,6 +74,15 @@ public interface SortedIterable<T> extends OrderedIterable<T>
     SortedIterable<T> distinct();
 
     /**
+     * Returns a new {@code SortedIterable} containing the distinct elements in this iterable,
+     * compared by the results of the specified function.
+     *
+     * @since 14.0
+     */
+    @Override
+    <V> SortedIterable<T> distinctBy(Function<? super T, ? extends V> function);
+
+    /**
      * Returns the minimum element out of this container based on the natural order, not the order of this container.
      * If you want the minimum element based on the order of this container, use {@link #getFirst()}.
      *

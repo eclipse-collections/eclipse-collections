@@ -268,6 +268,12 @@ public class LazyIterableTestHelper<T> implements LazyIterable<T>
     }
 
     @Override
+    public <V> LazyIterable<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return null;
+    }
+
+    @Override
     public <V> LazyIterable<V> flatCollect(Function<? super T, ? extends Iterable<V>> function)
     {
         return null;

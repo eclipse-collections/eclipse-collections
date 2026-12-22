@@ -1253,6 +1253,27 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        MutableList<V> result = Lists.mutable.empty();
+        MutableSet<V1> seen = Sets.mutable.empty();
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                V value = (V) this.orderedKeyValues[i + 1];
+                if (seen.add(function.valueOf(value)))
+                {
+                    result.add(value);
+                }
+                count++;
+            }
+        }
+        return result;
+    }
+
+    @Override
     public int detectIndex(Predicate<? super V> predicate)
     {
         int count = 0;

@@ -150,6 +150,14 @@ public interface OrderedIterable<T> extends RichIterable<T>
     OrderedIterable<T> distinct();
 
     /**
+     * Returns a new {@code OrderedIterable} containing the distinct elements in this iterable,
+     * compared by the results of the specified function.
+     *
+     * @since 14.0
+     */
+    <V> OrderedIterable<T> distinctBy(Function<? super T, ? extends V> function);
+
+    /**
      * Returns true if both OrderedIterables have the same length
      * and {@code predicate} returns true for all corresponding elements e1 of
      * this {@code OrderedIterable} and e2 of {@code other}.

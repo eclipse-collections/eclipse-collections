@@ -32,10 +32,12 @@ import org.eclipse.collections.api.block.predicate.primitive.ObjectIntPredicate;
 import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.block.procedure.Procedure2;
 import org.eclipse.collections.api.block.procedure.primitive.ObjectIntProcedure;
+import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.factory.SortedMaps;
 import org.eclipse.collections.api.factory.SortedSets;
 import org.eclipse.collections.api.map.sorted.MutableSortedMap;
 import org.eclipse.collections.api.ordered.OrderedIterable;
+import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.api.set.sorted.MutableSortedSet;
 import org.eclipse.collections.api.stack.MutableStack;
 import org.eclipse.collections.api.tuple.Pair;
@@ -653,6 +655,21 @@ public class TreeBag<T>
     public MutableSortedSet<T> distinct()
     {
         return SortedSets.mutable.withAll(this.comparator(), this.items.keySet());
+    }
+
+    @Override
+    public <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        MutableSet<V> seenSoFar = Sets.mutable.empty();
+        MutableSortedSet<T> result = TreeSortedSet.newSet(this.comparator());
+        this.forEachWithOccurrences((each, occurrences) ->
+        {
+            if (seenSoFar.add(function.valueOf(each)))
+            {
+                result.add(each);
+            }
+        });
+        return result;
     }
 
     @Override

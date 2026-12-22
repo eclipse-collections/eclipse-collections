@@ -183,6 +183,9 @@ public interface SortedMapIterable<K, V>
     @Override
     ListIterable<V> distinct();
 
+    @Override
+    <V1> ListIterable<V> distinctBy(Function<? super V, ? extends V1> function);
+
     /**
      * Converts the SortedMapIterable to an immutable implementation. Returns this for immutable maps.
      *

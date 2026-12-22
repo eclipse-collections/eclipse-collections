@@ -144,6 +144,9 @@ public interface ReversibleIterable<T> extends OrderedIterable<T>
     ReversibleIterable<T> distinct();
 
     @Override
+    <V> ReversibleIterable<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     ReversibleIterable<T> tap(Procedure<? super T> procedure);
 
     @Override

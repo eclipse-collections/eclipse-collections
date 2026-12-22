@@ -649,6 +649,12 @@ public class ImmutableOrderedMapAdapter<K, V>
     }
 
     @Override
+    public <V1> ImmutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        return this.delegate.distinctBy(function).toImmutable();
+    }
+
+    @Override
     public ImmutableOrderedMap<K, V> toImmutable()
     {
         return this;

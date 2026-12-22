@@ -95,6 +95,12 @@ public class SynchronizedMutableOrderedMapTest
     }
 
     @Test
+    public void distinctBy_synchronized()
+    {
+        this.assertSynchronized(() -> this.getClassUnderTest().distinctBy(value -> value));
+    }
+
+    @Test
     public void toReversed_synchronized()
     {
         this.assertSynchronized(this.getClassUnderTest()::toReversed);

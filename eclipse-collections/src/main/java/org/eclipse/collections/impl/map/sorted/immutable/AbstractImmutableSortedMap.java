@@ -563,6 +563,12 @@ public abstract class AbstractImmutableSortedMap<K, V>
     }
 
     @Override
+    public <V1> ImmutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        return this.asLazy().distinctBy(function).toImmutableList();
+    }
+
+    @Override
     public <S> boolean corresponds(OrderedIterable<S> other, Predicate2<? super V, ? super S> predicate)
     {
         throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".corresponds() not implemented yet");

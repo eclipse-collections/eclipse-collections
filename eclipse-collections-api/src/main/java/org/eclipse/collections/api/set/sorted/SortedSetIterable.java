@@ -184,6 +184,9 @@ public interface SortedSetIterable<T>
     SortedSetIterable<T> distinct();
 
     @Override
+    <V> SortedSetIterable<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     SortedSetIterable<T> takeWhile(Predicate<? super T> predicate);
 
     @Override

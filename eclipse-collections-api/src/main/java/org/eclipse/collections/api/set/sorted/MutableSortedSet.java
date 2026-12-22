@@ -195,6 +195,9 @@ public interface MutableSortedSet<T>
     MutableSortedSet<T> distinct();
 
     @Override
+    <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     MutableSortedSet<T> takeWhile(Predicate<? super T> predicate);
 
     @Override

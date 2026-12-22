@@ -407,6 +407,12 @@ class ImmutableEmptySortedBag<T>
     }
 
     @Override
+    public <V> ImmutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return SortedSets.immutable.with(this.comparator);
+    }
+
+    @Override
     public T getFirst()
     {
         return null;

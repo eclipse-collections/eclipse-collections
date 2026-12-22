@@ -531,6 +531,12 @@ public class TreeSortedSet<T> extends AbstractMutableCollection<T>
     }
 
     @Override
+    public <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this.asLazy().distinctBy(function).into(TreeSortedSet.newSet(this.comparator()));
+    }
+
+    @Override
     public <S> boolean corresponds(OrderedIterable<S> other, Predicate2<? super T, ? super S> predicate)
     {
         return OrderedIterate.corresponds(this, other, predicate);

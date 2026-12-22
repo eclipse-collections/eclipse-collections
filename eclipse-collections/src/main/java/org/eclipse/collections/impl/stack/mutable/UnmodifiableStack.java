@@ -1026,4 +1026,10 @@ public final class UnmodifiableStack<T> implements MutableStack<T>, Serializable
     {
         return this.mutableStack.distinct();
     }
+
+    @Override
+    public <V> MutableStack<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this.mutableStack.distinctBy(function);
+    }
 }

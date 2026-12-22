@@ -743,6 +743,15 @@ public class SynchronizedSortedMap<K, V>
     }
 
     @Override
+    public <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        synchronized (this.lock)
+        {
+            return this.getDelegate().distinctBy(function);
+        }
+    }
+
+    @Override
     public Optional<V> getFirstOptional()
     {
         synchronized (this.lock)

@@ -233,6 +233,15 @@ public class SynchronizedMutableOrderedMap<K, V>
     }
 
     @Override
+    public <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        synchronized (this.lock)
+        {
+            return this.getDelegate().distinctBy(function);
+        }
+    }
+
+    @Override
     public int detectIndex(Predicate<? super V> predicate)
     {
         synchronized (this.lock)
