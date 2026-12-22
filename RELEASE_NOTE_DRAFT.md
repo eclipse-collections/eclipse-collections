@@ -22,6 +22,7 @@
   * `ParallelIterable`
   * `PrimitiveIterable`
   * `SetIterable`
+  * Generated primitive iterable interfaces (e.g. `BooleanIterable`)
 
 ## API Changes
 * Added category annotations package
@@ -38,10 +39,15 @@
   * `PrimitiveIterable`
   * `RichIterable`
   * `SetIterable`
+  * Generated primitive iterable interfaces (e.g. `BooleanIterable`)
+
 
 ## Tests
 * Upgrade to JUnit 6
 * Added tests and utilities to verify category annotations and javadoc category indexes.
+
+## Code Generator
+* Replaced generic integer parsing in the string renderer with a dedicated character-literal renderer for Unicode escapes, improving source-generation performance.
 
 13.0.0
 ====================

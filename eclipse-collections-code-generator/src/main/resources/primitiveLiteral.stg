@@ -73,7 +73,7 @@ toStringLiteral ::= [
 ]
 
 charStringLiteral(item) ::= <<
-\u<item; format="%04x">
+<item; format="charStringLiteral">
 >>
 
 zero ::= [
