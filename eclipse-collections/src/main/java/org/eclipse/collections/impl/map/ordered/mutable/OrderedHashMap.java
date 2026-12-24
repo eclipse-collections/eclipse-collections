@@ -681,6 +681,23 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public void replaceAll(BiFunction<? super K, ? super V, ? extends V> function)
+    {
+        Objects.requireNonNull(function);
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                K key = this.toNonSentinel(this.orderedKeyValues[i]);
+                V value = (V) this.orderedKeyValues[i + 1];
+                this.orderedKeyValues[i + 1] = function.apply(key, value);
+                count++;
+            }
+        }
+    }
+
+    @Override
     public void forEachKeyValue(Procedure2<? super K, ? super V> procedure)
     {
         int count = 0;
