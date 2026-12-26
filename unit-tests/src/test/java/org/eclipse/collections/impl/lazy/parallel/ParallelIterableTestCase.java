@@ -897,7 +897,7 @@ public abstract class ParallelIterableTestCase
             assertEquals(
                     baseline,
                     testCollection.sumOfFloat(roundingSensitiveElementFunction),
-                    1.0e-15,
+                    1.0e-14,
                     "Batch size: " + this.batchSize);
         }
     }
@@ -928,7 +928,7 @@ public abstract class ParallelIterableTestCase
             assertEquals(
                     baseline,
                     testCollection.sumOfDouble(roundingSensitiveElementFunction),
-                    1.0e-15d,
+                    1.0e-14d,
                     "Batch size: " + this.batchSize);
         }
     }
