@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Goldman Sachs.
+ * Copyright (c) 2026 Goldman Sachs.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * and Eclipse Distribution License v. 1.0 which accompany this distribution.
@@ -12,6 +12,7 @@ package org.eclipse.collections.api;
 
 import java.util.function.Consumer;
 
+import org.eclipse.collections.api.annotation.category.Iterating;
 import org.eclipse.collections.api.block.procedure.Procedure;
 import org.eclipse.collections.api.block.procedure.Procedure2;
 import org.eclipse.collections.api.block.procedure.primitive.ObjectIntProcedure;
@@ -20,6 +21,17 @@ import org.eclipse.collections.api.ordered.OrderedIterable;
 /**
  * The base interface for all Eclipse Collections. All Eclipse Collections are internally iterable, and this interface provides
  * the base set of internal iterators that every Eclipse collection should implement.
+ *
+ * The methods in InternalIterable are organized into method categories via category annotations.
+ * Links are provided below as a convenience to help discover specific methods in Javadoc.
+ *
+ * <ul>
+ * <li><b>Iterating 🔄</b>
+ * <ul><li>
+ * {@link #forEach(Consumer)}, {@link #forEach(Procedure)}, {@link #forEachWith(Procedure2, Object)},
+ * {@link #forEachWithIndex(ObjectIntProcedure)}
+ * </li></ul>
+ * </ul>
  */
 public interface InternalIterable<T>
         extends Iterable<T>
@@ -49,9 +61,11 @@ public interface InternalIterable<T>
      * @see Iterable#forEach(java.util.function.Consumer)
      */
     @SuppressWarnings("UnnecessaryFullyQualifiedName")
+    @Iterating
     void forEach(Procedure<? super T> procedure);
 
     @Override
+    @Iterating
     default void forEach(Consumer<? super T> consumer)
     {
         Procedure<? super T> procedure = consumer::accept;
@@ -81,6 +95,7 @@ public interface InternalIterable<T>
      * @deprecated in 6.0. Use {@link OrderedIterable#forEachWithIndex(ObjectIntProcedure)} instead.
      */
     @Deprecated
+    @Iterating
     void forEachWithIndex(ObjectIntProcedure<? super T> objectIntProcedure);
 
     /**
@@ -112,5 +127,6 @@ public interface InternalIterable<T>
      * }, fred);
      * </pre>
      */
+    @Iterating
     <P> void forEachWith(Procedure2<? super T, ? super P> procedure, P parameter);
 }
