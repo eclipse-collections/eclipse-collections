@@ -13,6 +13,8 @@ package org.eclipse.collections.api.annotation.category;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
+import org.eclipse.collections.api.InternalIterable;
+import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.ParallelIterable;
 import org.eclipse.collections.api.PrimitiveIterable;
 import org.eclipse.collections.api.RichIterable;
@@ -25,6 +27,7 @@ import org.eclipse.collections.api.set.ImmutableSet;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.api.set.SetIterable;
 import org.eclipse.collections.impl.utility.Iterate;
+import org.eclipse.collections.impl.utility.LazyIterate;
 import org.junit.jupiter.params.provider.Arguments;
 
 /**
@@ -62,7 +65,10 @@ final class CategoryTestSources
                 Arguments.of(SetIterable.class, sourcePath(API_SOURCE_ROOT, SetIterable.class)),
                 Arguments.of(PrimitiveIterable.class, sourcePath(API_SOURCE_ROOT, PrimitiveIterable.class)),
                 Arguments.of(ParallelIterable.class, sourcePath(API_SOURCE_ROOT, ParallelIterable.class)),
-                Arguments.of(Iterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, Iterate.class)));
+                Arguments.of(InternalIterable.class, sourcePath(API_SOURCE_ROOT, InternalIterable.class)),
+                Arguments.of(LazyIterable.class, sourcePath(API_SOURCE_ROOT, LazyIterable.class)),
+                Arguments.of(Iterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, Iterate.class)),
+                Arguments.of(LazyIterate.class, sourcePath(COLLECTIONS_SOURCE_ROOT, LazyIterate.class)));
     }
 
     static Stream<Arguments> manual()

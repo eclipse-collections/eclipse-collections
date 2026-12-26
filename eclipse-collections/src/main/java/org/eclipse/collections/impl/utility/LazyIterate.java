@@ -12,6 +12,10 @@ package org.eclipse.collections.impl.utility;
 
 import org.eclipse.collections.api.LazyIterable;
 import org.eclipse.collections.api.RichIterable;
+import org.eclipse.collections.api.annotation.category.Filtering;
+import org.eclipse.collections.api.annotation.category.Grouping;
+import org.eclipse.collections.api.annotation.category.Iterating;
+import org.eclipse.collections.api.annotation.category.Transforming;
 import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.block.function.Function2;
 import org.eclipse.collections.api.block.predicate.Predicate;
@@ -43,6 +47,32 @@ import org.eclipse.collections.impl.tuple.Tuples;
  * makes the operation very memory efficient, because you don't have to create intermediate collections during the
  * operation.
  *
+ * The methods in LazyIterate are organized into method categories via category annotations.
+ * Links are provided below as a convenience to help discover specific methods in Javadoc.
+ *
+ * <ul>
+ * <li><b>Filtering 🚰</b>
+ * <ul><li>
+ * {@link #collectIf(Iterable, Predicate, Function)}, {@link #distinct(Iterable)}, {@link #drop(Iterable, int)},
+ * {@link #dropWhile(Iterable, Predicate)}, {@link #reject(Iterable, Predicate)}, {@link #select(Iterable, Predicate)},
+ * {@link #selectInstancesOf(Iterable, Class)}, {@link #take(Iterable, int)}, {@link #takeWhile(Iterable, Predicate)}
+ * </li></ul>
+ * <li><b>Grouping 🏘️</b>
+ * <ul><li>
+ * {@link #chunk(Iterable, int)}
+ * </li></ul>
+ * <li><b>Iterating 🔄</b>
+ * <ul><li>
+ * {@link #adapt(Iterable)}, {@link #adaptOrEmpty(Iterable)}, {@link #concatenate(Iterable...)}, {@link #empty()},
+ * {@link #tap(Iterable, Procedure)}
+ * </li></ul>
+ * <li><b>Transforming 🦋</b>
+ * <ul><li>
+ * {@link #cartesianProduct(Iterable, Iterable)}, {@link #cartesianProduct(Iterable, Iterable, Function2)},
+ * {@link #collect(Iterable, Function)}, {@link #collectIf(Iterable, Predicate, Function)},
+ * {@link #flatCollect(Iterable, Function)}, {@link #zip(Iterable, Iterable)}, {@link #zipWithIndex(Iterable)}
+ * </li></ul>
+ * </ul>
  * @since 1.0
  */
 public final class LazyIterate
@@ -57,6 +87,7 @@ public final class LazyIterate
     /**
      * Creates a deferred rich iterable for the specified iterable.
      */
+    @Iterating
     public static <T> LazyIterable<T> adapt(Iterable<T> iterable)
     {
         return new LazyIterableAdapter<>(iterable);
@@ -66,6 +97,7 @@ public final class LazyIterate
      * Creates a deferred rich iterable for the specified iterable or returns an EmptyLazyIterable if
      * a RichIterable type or Collection type is empty.
      */
+    @Iterating
     public static <T> LazyIterable<T> adaptOrEmpty(Iterable<T> iterable)
     {
         if (iterable instanceof RichIterable<T> richIterable && richIterable.isEmpty())
@@ -78,6 +110,7 @@ public final class LazyIterate
     /**
      * Creates a deferred filtering iterable for the specified iterable.
      */
+    @Filtering
     public static <T> LazyIterable<T> select(Iterable<T> iterable, Predicate<? super T> predicate)
     {
         return new SelectIterable<>(iterable, predicate);
@@ -86,11 +119,13 @@ public final class LazyIterate
     /**
      * Creates a deferred negative filtering iterable for the specified iterable.
      */
+    @Filtering
     public static <T> LazyIterable<T> reject(Iterable<T> iterable, Predicate<? super T> predicate)
     {
         return new RejectIterable<>(iterable, predicate);
     }
 
+    @Filtering
     public static <T> LazyIterable<T> selectInstancesOf(Iterable<?> iterable, Class<T> clazz)
     {
         return new SelectInstancesOfIterable<>(iterable, clazz);
@@ -99,6 +134,7 @@ public final class LazyIterate
     /**
      * Creates a deferred transforming iterable for the specified iterable.
      */
+    @Transforming
     public static <T, V> LazyIterable<V> collect(
             Iterable<T> iterable,
             Function<? super T, ? extends V> function)
@@ -109,6 +145,7 @@ public final class LazyIterate
     /**
      * Creates a deferred flattening iterable for the specified iterable.
      */
+    @Transforming
     public static <T, V> LazyIterable<V> flatCollect(
             Iterable<T> iterable,
             Function<? super T, ? extends Iterable<V>> function)
@@ -119,6 +156,8 @@ public final class LazyIterate
     /**
      * Creates a deferred filtering and transforming iterable for the specified iterable.
      */
+    @Filtering
+    @Transforming
     public static <T, V> LazyIterable<V> collectIf(
             Iterable<T> iterable,
             Predicate<? super T> predicate,
@@ -130,6 +169,7 @@ public final class LazyIterate
     /**
      * Creates a deferred take iterable for the specified iterable using the specified count as the limit.
      */
+    @Filtering
     public static <T> LazyIterable<T> take(Iterable<T> iterable, int count)
     {
         return new TakeIterable<>(iterable, count);
@@ -138,6 +178,7 @@ public final class LazyIterate
     /**
      * Creates a deferred drop iterable for the specified iterable using the specified count as the size to drop.
      */
+    @Filtering
     public static <T> LazyIterable<T> drop(Iterable<T> iterable, int count)
     {
         return new DropIterable<>(iterable, count);
@@ -149,6 +190,7 @@ public final class LazyIterate
      *
      * @since 8.0
      */
+    @Filtering
     public static <T> LazyIterable<T> takeWhile(Iterable<T> iterable, Predicate<? super T> predicate)
     {
         return new TakeWhileIterable<>(iterable, predicate);
@@ -160,6 +202,7 @@ public final class LazyIterate
      *
      * @since 8.0
      */
+    @Filtering
     public static <T> LazyIterable<T> dropWhile(Iterable<T> iterable, Predicate<? super T> predicate)
     {
         return new DropWhileIterable<>(iterable, predicate);
@@ -170,6 +213,7 @@ public final class LazyIterate
      *
      * @since 5.0
      */
+    @Filtering
     public static <T> LazyIterable<T> distinct(Iterable<T> iterable)
     {
         return new DistinctIterable<>(iterable);
@@ -178,26 +222,31 @@ public final class LazyIterate
     /**
      * Combines iterables into a deferred composite iterable.
      */
+    @Iterating
     public static <T> LazyIterable<T> concatenate(Iterable<T>... iterables)
     {
         return CompositeIterable.with(iterables);
     }
 
+    @Iterating
     public static <T> LazyIterable<T> empty()
     {
         return (LazyIterable<T>) EMPTY_ITERABLE;
     }
 
+    @Transforming
     public static <A, B> LazyIterable<Pair<A, B>> zip(Iterable<A> as, Iterable<B> bs)
     {
         return new ZipIterable<>(as, bs);
     }
 
+    @Transforming
     public static <T> LazyIterable<Pair<T, Integer>> zipWithIndex(Iterable<T> iterable)
     {
         return new ZipWithIndexIterable<>(iterable);
     }
 
+    @Grouping
     public static <T> LazyIterable<RichIterable<T>> chunk(Iterable<T> iterable, int size)
     {
         return new ChunkIterable<>(iterable, size);
@@ -208,6 +257,7 @@ public final class LazyIterate
      *
      * @since 6.0
      */
+    @Iterating
     public static <T> LazyIterable<T> tap(Iterable<T> iterable, Procedure<? super T> procedure)
     {
         return new TapIterable<>(iterable, procedure);
@@ -220,6 +270,7 @@ public final class LazyIterate
      *
      * @since 10.0
      */
+    @Transforming
     public static <A, B> LazyIterable<Pair<A, B>> cartesianProduct(Iterable<A> iterable1, Iterable<B> iterable2)
     {
         return LazyIterate.cartesianProduct(iterable1, iterable2, Tuples::pair);
@@ -236,6 +287,7 @@ public final class LazyIterate
      *
      * @since 10.0
      */
+    @Transforming
     public static <A, B, C> LazyIterable<C> cartesianProduct(Iterable<A> iterable1, Iterable<B> iterable2, Function2<? super A, ? super B, ? extends C> function)
     {
         return LazyIterate.flatCollect(iterable1, first -> LazyIterate.collect(iterable2, second -> function.value(first, second)));
