@@ -1,0 +1,38 @@
+categoryIndex(typeName,
+        aggregating=[],
+        converting=[],
+        counting=[],
+        filtering=[],
+        finding=[],
+        grouping=[],
+        iterating=[],
+        mutating=[],
+        setAlgebra=[],
+        testing=[],
+        transforming=[]) ::= <<
+ * The methods in <typeName> are organized into method categories via category annotations.
+ * Links are provided below as a convenience to help discover specific methods in Javadoc.
+ *
+ * \<ul\>
+<category("Aggregating 📊", aggregating)>
+<category("Converting 🔌", converting)>
+<category("Counting 🔢", counting)>
+<category("Filtering 🚰", filtering)>
+<category("Finding 🔎", finding)>
+<category("Grouping 🏘️", grouping)>
+<category("Iterating 🔄", iterating)>
+<category("Mutating 🧬", mutating)>
+<category("SetAlgebra 🧮", setAlgebra)>
+<category("Testing 🧪", testing)>
+<category("Transforming 🦋", transforming)>
+ * \</ul\>
+>>
+
+// Supply one method signature per line. The renderer sorts and wraps after primitive substitution.
+category(title, links) ::= <<
+<if(links)>
+ * \<li\>\<b\><title>\</b\>
+ * \<ul\>\<li\>
+<(links); format="categoryLinks">
+ * \</li\>\</ul\><endif>
+>>

@@ -1,3 +1,4 @@
+import "categoryIndex.stg"
 import "copyrightAndOthers.stg"
 import "primitiveLiteral.stg"
 
@@ -7,6 +8,116 @@ fileName(primitive) ::= "<primitive.name>Iterable"
 
 class(primitive) ::= <<
 <body(primitive.type, primitive.name)>
+>>
+
+primitiveIterableCategoryIndex(name, type) ::= <<
+<categoryIndex(typeName={<name>Iterable},
+    aggregating=aggregatingCategory(name, type),
+    converting=convertingCategory(name, type),
+    counting=countingCategory(name),
+    filtering=filteringCategory(name),
+    finding=findingCategory(name, type),
+    grouping=groupingCategory(),
+    iterating=iteratingCategory(name, type),
+    testing=testingCategory(name, type),
+    transforming=transformingCategory(name))>
+>>
+
+aggregatingCategory(name, type) ::= <<
+injectInto(Object, Object<name>ToObjectFunction)
+injectIntoBoolean(boolean, Boolean<name>ToBooleanFunction)
+injectIntoByte(byte, Byte<name>ToByteFunction)
+injectIntoChar(char, Char<name>ToCharFunction)
+injectIntoDouble(double, Double<name>ToDoubleFunction)
+injectIntoFloat(float, Float<name>ToFloatFunction)
+injectIntoInt(int, Int<name>ToIntFunction)
+injectIntoLong(long, Long<name>ToLongFunction)
+injectIntoShort(short, Short<name>ToShortFunction)
+reduce(<(wideName.(type))><name>To<(wideName.(type))>Function)
+reduceIfEmpty(<(wideName.(type))><name>To<(wideName.(type))>Function, <(wideType.(type))>)
+<if(!primitive.booleanPrimitive)>
+average()
+averageIfEmpty(double)
+median()
+medianIfEmpty(double)
+sum()
+summaryStatistics()
+<endif>
+>>
+
+convertingCategory(name, type) ::= <<
+toArray()
+toArray(<type>[])
+toBag()
+toList()
+toSet()
+<if(!primitive.booleanPrimitive)>
+toSortedArray()
+toSortedList()
+toSortedList(<name>Comparator)
+toSortedListBy(<name>ToObjectFunction)
+toSortedListBy(<name>ToObjectFunction, Comparator)
+<endif>
+>>
+
+countingCategory(name) ::= <<
+count(<name>Predicate)
+>>
+
+filteringCategory(name) ::= <<
+reject(<name>Predicate)
+reject(<name>Predicate, Mutable<name>Collection)
+select(<name>Predicate)
+select(<name>Predicate, Mutable<name>Collection)
+>>
+
+findingCategory(name, type) ::= <<
+detectIfNone(<name>Predicate, <type>)
+<if(!primitive.booleanPrimitive)>
+max()
+maxIfEmpty(<type>)
+min()
+minIfEmpty(<type>)
+<endif>
+>>
+
+groupingCategory() ::= <<
+chunk(int)
+>>
+
+iteratingCategory(name, type) ::= <<
+asLazy()
+<type>Iterator()
+each(<name>Procedure)
+forEach(<name>Procedure)
+tap(<name>Procedure)
+>>
+
+testingCategory(name, type) ::= <<
+allSatisfy(<name>Predicate)
+anySatisfy(<name>Predicate)
+contains(<type>)
+containsAll(<name>Iterable)
+containsAll(<type>...)
+containsAny(<name>Iterable)
+containsAny(<type>...)
+containsNone(<name>Iterable)
+containsNone(<type>...)
+noneSatisfy(<name>Predicate)
+>>
+
+transformingCategory(name) ::= <<
+collect(<name>ToObjectFunction)
+collect(<name>ToObjectFunction, Collection)
+collectBoolean(<name>ToBooleanFunction, MutableBooleanCollection)
+collectByte(<name>ToByteFunction, MutableByteCollection)
+collectChar(<name>ToCharFunction, MutableCharCollection)
+collectDouble(<name>ToDoubleFunction, MutableDoubleCollection)
+collectFloat(<name>ToFloatFunction, MutableFloatCollection)
+collectInt(<name>ToIntFunction, MutableIntCollection)
+collectLong(<name>ToLongFunction, MutableLongCollection)
+collectShort(<name>ToShortFunction, MutableShortCollection)
+flatCollect(<name>ToObjectFunction, Collection)
 >>
 
 body(type, name) ::= <<
@@ -67,6 +178,8 @@ import org.eclipse.collections.api.set.primitive.Mutable<name>Set;
  * It is inspired by the interface RichIterable, and contains a subset of the internal iterator methods on RichIterable like collect, sum, etc.
  * The API also includes an external iterator method, which returns an <name>Iterator. <name>Iterator helps iterate over the <name>Iterable without boxing the primitives.
  * This file was automatically generated from template file primitiveIterable.stg.
+ *
+<primitiveIterableCategoryIndex(name, type)>
  */
 public interface <name>Iterable extends PrimitiveIterable
 {
@@ -553,6 +666,7 @@ arithmeticMethods ::= [
 
 allMethods() ::= <<
 
+@Aggregating
 <(wideType.(type))> sum();
 
 /**
