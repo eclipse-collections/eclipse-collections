@@ -45,14 +45,33 @@ import org.junit.jupiter.params.provider.Arguments;
  */
 final class CategoryTestSources
 {
-    private static final Path API_SOURCE_ROOT = Path.of("..", "eclipse-collections-api", "src", "main", "java");
-    private static final Path COLLECTIONS_SOURCE_ROOT = Path.of("..", "eclipse-collections", "src", "main", "java");
+    private static final Path PROJECT_ROOT = CategoryTestSources.findProjectRoot();
+    private static final Path API_SOURCE_ROOT = PROJECT_ROOT.resolve("eclipse-collections-api/src/main/java");
+    private static final Path COLLECTIONS_SOURCE_ROOT = PROJECT_ROOT.resolve("eclipse-collections/src/main/java");
     private static final Path GENERATED_SOURCE_ROOT =
-            Path.of("..", "eclipse-collections-api", "target", "generated-sources", "java");
+            PROJECT_ROOT.resolve("eclipse-collections-api/target/generated-sources/java");
 
     private CategoryTestSources()
     {
         throw new AssertionError("Suppress default constructor for noninstantiability");
+    }
+
+    /**
+     * Finds the repository root by walking up from the working directory until a directory containing both the API and
+     * main collections source trees is found, so tests work regardless of the runner's working directory.
+     */
+    private static Path findProjectRoot()
+    {
+        Path workingDirectory = Path.of("").toAbsolutePath();
+        for (Path candidate = workingDirectory; candidate != null; candidate = candidate.getParent())
+        {
+            if (Files.isDirectory(candidate.resolve("eclipse-collections-api/src/main/java"))
+                    && Files.isDirectory(candidate.resolve("eclipse-collections/src/main/java")))
+            {
+                return candidate;
+            }
+        }
+        throw new IllegalStateException("Could not locate Eclipse Collections project root from " + workingDirectory);
     }
 
     static ImmutableList<Arguments> all()
