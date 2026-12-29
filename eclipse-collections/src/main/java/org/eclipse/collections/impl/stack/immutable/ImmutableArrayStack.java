@@ -1085,7 +1085,7 @@ final class ImmutableArrayStack<T> implements ImmutableStack<T>, Serializable
     @Override
     public ImmutableStack<T> distinct()
     {
-        throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".distinct() not implemented yet");
+        return ImmutableArrayStack.newStackFromTopToBottom(this.delegate.asReversed().distinct().toList());
     }
 
     @Override

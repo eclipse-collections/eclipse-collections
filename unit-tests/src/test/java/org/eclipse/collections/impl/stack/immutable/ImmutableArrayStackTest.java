@@ -60,6 +60,20 @@ public class ImmutableArrayStackTest extends ImmutableStackTestCase
         assertNotEquals(this.newStackWith(4, 5, 6), ArrayStack.newStackWith(1, 2, 3));
     }
 
+    @Override
+    @Test
+    public void distinct()
+    {
+        super.distinct();
+
+        assertEquals(
+                Lists.immutable.with(5, 4, 3),
+                ImmutableArrayStack.newStackFromTopToBottom(5, 5, 4, 3, 4).distinct().toList());
+        assertEquals(
+                Lists.immutable.empty(),
+                ImmutableArrayStack.newStack().distinct().toList());
+    }
+
     @Test
     public void push()
     {
