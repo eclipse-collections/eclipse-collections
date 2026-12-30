@@ -158,43 +158,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
 
     @Override
     @Test
-    default void RichIterable_anySatisfy_allSatisfy_noneSatisfy()
-    {
-        // TODO: Optimize anySatisfy(), allSatisfy(), and noneSatisfy() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).anySatisfy(each -> true));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).allSatisfy(each -> true));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).noneSatisfy(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_iterationOrder()
-    {
-        // TODO: Optimize anySatisfy(), allSatisfy(), noneSatisfy(), and detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).anySatisfy(each -> false));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).allSatisfy(each -> true));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).noneSatisfy(each -> false));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> false));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_containsAny()
-    {
-        // TODO: Optimize containsAny() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).containsAny(Lists.mutable.with(3)));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_containsNone()
-    {
-        // TODO: Optimize containsNone() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).containsNone(Lists.mutable.with(3)));
-    }
-
-    @Override
-    @Test
     default void RichIterable_detect()
     {
         // TODO: Optimize detect() to avoid delegating to iterator().

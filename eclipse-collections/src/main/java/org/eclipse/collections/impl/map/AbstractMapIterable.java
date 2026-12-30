@@ -25,6 +25,7 @@ import org.eclipse.collections.api.block.procedure.Procedure2;
 import org.eclipse.collections.api.block.procedure.primitive.ObjectIntProcedure;
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.impl.AbstractRichIterable;
+import org.eclipse.collections.impl.block.factory.Predicates;
 import org.eclipse.collections.impl.block.procedure.AppendStringWithSelfProcedure;
 import org.eclipse.collections.impl.block.procedure.MapIterableToStringProcedure;
 
@@ -131,33 +132,15 @@ public abstract class AbstractMapIterable<K, V> extends AbstractRichIterable<V> 
     }
 
     @Override
-    public <P> boolean anySatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
-    {
-        return this.valuesView().anySatisfyWith(predicate, parameter);
-    }
-
-    @Override
     public boolean allSatisfy(Predicate<? super V> predicate)
     {
-        return this.valuesView().allSatisfy(predicate);
-    }
-
-    @Override
-    public <P> boolean allSatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
-    {
-        return this.valuesView().allSatisfyWith(predicate, parameter);
+        return !this.anySatisfy(Predicates.not(predicate));
     }
 
     @Override
     public boolean noneSatisfy(Predicate<? super V> predicate)
     {
-        return this.valuesView().noneSatisfy(predicate);
-    }
-
-    @Override
-    public <P> boolean noneSatisfyWith(Predicate2<? super V, ? super P> predicate, P parameter)
-    {
-        return this.valuesView().noneSatisfyWith(predicate, parameter);
+        return !this.anySatisfy(predicate);
     }
 
     @Override
