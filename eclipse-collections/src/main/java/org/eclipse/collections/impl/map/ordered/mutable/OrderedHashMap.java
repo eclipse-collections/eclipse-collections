@@ -27,6 +27,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 
 import org.eclipse.collections.api.RichIterable;
 import org.eclipse.collections.api.bag.MutableBag;
@@ -1057,6 +1058,12 @@ public class OrderedHashMap<K, V>
         public Iterator<V> iterator()
         {
             return OrderedHashMap.this.iterator();
+        }
+
+        @Override
+        public void forEach(Consumer<? super V> action)
+        {
+            OrderedHashMap.this.forEachValue(action::accept);
         }
 
         @Override
