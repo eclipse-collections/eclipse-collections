@@ -559,7 +559,7 @@ public abstract class AbstractImmutableSortedMap<K, V>
     @Override
     public ImmutableList<V> distinct()
     {
-        throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".distinct() not implemented yet");
+        return this.asLazy().distinct().toImmutableList();
     }
 
     @Override
