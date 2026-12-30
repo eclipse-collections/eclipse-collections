@@ -531,9 +531,12 @@ public class OrderedHashMapTest implements MutableOrderedMapTestCase
         assertEquals("{A=1, B=2, D=4, E=5}", tombstoneMap.toString());
     }
 
+    @Override
     @Test
-    public void OrderedHashMap_replaceAll()
+    public void Map_replaceAll()
     {
+        MutableOrderedMapTestCase.super.Map_replaceAll();
+
         OrderedHashMap<String, Integer> map = new OrderedHashMap<>();
         map.put("A", 1);
         map.put("B", 2);
