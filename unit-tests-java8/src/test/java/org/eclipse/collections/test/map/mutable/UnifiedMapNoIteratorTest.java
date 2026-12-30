@@ -236,5 +236,13 @@ public class UnifiedMapNoIteratorTest implements MutableMapTestCase, NoIteratorT
         {
             return UnifiedMapNoIteratorTest.this.newWith(elements).values();
         }
+
+        @Override
+        @Test
+        public void Collection_remove_removeAll()
+        {
+            // TODO: Optimize UnifiedMap.values().remove() to avoid delegating to iterator().
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).remove(2));
+        }
     }
 }

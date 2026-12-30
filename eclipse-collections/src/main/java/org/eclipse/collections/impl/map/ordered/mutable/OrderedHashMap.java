@@ -1060,6 +1060,33 @@ public class OrderedHashMap<K, V>
         }
 
         @Override
+        public boolean remove(Object o)
+        {
+            int count = 0;
+            for (int i = 0; count < OrderedHashMap.this.size; i += 2)
+            {
+                Object key = OrderedHashMap.this.orderedKeyValues[i];
+                if (isNonSentinel(key))
+                {
+                    if (Objects.equals(o, OrderedHashMap.this.orderedKeyValues[i + 1]))
+                    {
+                        OrderedHashMap.this.removeKey(OrderedHashMap.this.toNonSentinel(key));
+                        return true;
+                    }
+                    count++;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean removeAll(Collection<?> collection)
+        {
+            Objects.requireNonNull(collection);
+            return OrderedHashMap.this.removeIf((key, value) -> collection.contains(value));
+        }
+
+        @Override
         public void clear()
         {
             OrderedHashMap.this.clear();
