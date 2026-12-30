@@ -215,33 +215,9 @@ public abstract class AbstractMapIterable<K, V> extends AbstractRichIterable<V> 
     }
 
     @Override
-    public <P> V detectWith(Predicate2<? super V, ? super P> predicate, P parameter)
-    {
-        return this.valuesView().detectWith(predicate, parameter);
-    }
-
-    @Override
     public Optional<V> detectOptional(Predicate<? super V> predicate)
     {
         return this.valuesView().detectOptional(predicate);
-    }
-
-    @Override
-    public <P> Optional<V> detectWithOptional(Predicate2<? super V, ? super P> predicate, P parameter)
-    {
-        return this.valuesView().detectWithOptional(predicate, parameter);
-    }
-
-    @Override
-    public V detectIfNone(Predicate<? super V> predicate, Function0<? extends V> function)
-    {
-        return this.valuesView().detectIfNone(predicate, function);
-    }
-
-    @Override
-    public <P> V detectWithIfNone(Predicate2<? super V, ? super P> predicate, P parameter, Function0<? extends V> function)
-    {
-        return this.valuesView().detectWithIfNone(predicate, parameter, function);
     }
 
     @Override

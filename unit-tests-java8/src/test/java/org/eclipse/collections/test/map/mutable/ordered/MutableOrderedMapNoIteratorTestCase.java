@@ -12,7 +12,6 @@ package org.eclipse.collections.test.map.mutable.ordered;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Objects;
 
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -168,17 +167,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
 
     @Override
     @Test
-    default void RichIterable_iterationOrder()
-    {
-        // TODO: Optimize anySatisfy(), allSatisfy(), noneSatisfy(), and detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).anySatisfy(each -> false));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).allSatisfy(each -> true));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).noneSatisfy(each -> false));
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> false));
-    }
-
-    @Override
-    @Test
     default void RichIterable_containsAny()
     {
         // TODO: Optimize containsAny() to avoid delegating to iterator().
@@ -191,38 +179,6 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
     {
         // TODO: Optimize containsNone() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).containsNone(Lists.mutable.with(3)));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_detect()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_detectOptionalNull()
-    {
-        // TODO: Optimize detectOptional() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(1, null, 3).detectOptional(Objects::isNull));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_minBy_maxBy()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
-    }
-
-    @Override
-    @Test
-    default void RichIterable_minByOptional_maxByOptional()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> true));
     }
 
     @Override
