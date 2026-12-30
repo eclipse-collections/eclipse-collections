@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 import java.io.Serializable;
+import java.lang.reflect.Array;
 import java.util.AbstractCollection;
 import java.util.AbstractMap;
 import java.util.AbstractSet;
@@ -1060,6 +1061,18 @@ public class OrderedHashMap<K, V>
         }
 
         @Override
+        public Object[] toArray()
+        {
+            return OrderedHashMap.this.toArray();
+        }
+
+        @Override
+        public <T> T[] toArray(T[] array)
+        {
+            return OrderedHashMap.this.toArray(array);
+        }
+
+        @Override
         public void clear()
         {
             OrderedHashMap.this.clear();
@@ -1411,6 +1424,41 @@ public class OrderedHashMap<K, V>
             {
                 objectIntProcedure.value(collected.get(i), logicalIndex);
                 logicalIndex--;
+            }
+        }
+    }
+
+    @Override
+    public Object[] toArray()
+    {
+        Object[] result = new Object[this.size];
+        this.copyValues(result);
+        return result;
+    }
+
+    @Override
+    public <T> T[] toArray(T[] array)
+    {
+        T[] result = array.length < this.size
+                ? (T[]) Array.newInstance(array.getClass().getComponentType(), this.size)
+                : array;
+        this.copyValues(result);
+        if (result.length > this.size)
+        {
+            result[this.size] = null;
+        }
+        return result;
+    }
+
+    private void copyValues(Object[] target)
+    {
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                target[count] = this.orderedKeyValues[i + 1];
+                count++;
             }
         }
     }
