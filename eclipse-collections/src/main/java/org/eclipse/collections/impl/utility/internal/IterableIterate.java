@@ -68,6 +68,7 @@ import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.api.tuple.Twin;
 import org.eclipse.collections.impl.block.factory.Comparators;
 import org.eclipse.collections.impl.block.factory.PrimitiveFunctions;
+import org.eclipse.collections.impl.block.procedure.AppendStringWithSelfProcedure;
 import org.eclipse.collections.impl.list.mutable.FastList;
 import org.eclipse.collections.impl.multimap.list.FastListMultimap;
 import org.eclipse.collections.impl.utility.Iterate;
@@ -900,18 +901,7 @@ public final class IterableIterate
         try
         {
             appendable.append(start);
-
-            Iterator<T> iterator = iterable.iterator();
-            if (iterator.hasNext())
-            {
-                appendable.append(IterableIterate.stringValueOfItem(iterable, iterator.next()));
-                while (iterator.hasNext())
-                {
-                    appendable.append(separator);
-                    appendable.append(IterableIterate.stringValueOfItem(iterable, iterator.next()));
-                }
-            }
-
+            Iterate.forEach(iterable, new AppendStringWithSelfProcedure<>(appendable, separator, iterable, "(this Collection)"));
             appendable.append(end);
         }
         catch (IOException e)

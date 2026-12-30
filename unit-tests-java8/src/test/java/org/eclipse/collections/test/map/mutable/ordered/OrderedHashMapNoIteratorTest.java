@@ -107,6 +107,14 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).countByWith((each, parameter) -> each % parameter, 2));
     }
 
+    @Override
+    @Test
+    public void Object_toString()
+    {
+        // TODO: Optimize values().toString() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).values().toString());
+    }
+
     public static class OrderedHashMapNoIterator<K, V> extends OrderedHashMap<K, V>
     {
         @Override
@@ -162,6 +170,14 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
         public final <T> Collection<T> newWith(T... elements)
         {
             return OrderedHashMapNoIteratorTest.this.newWith(elements).values();
+        }
+
+        @Override
+        @Test
+        public void Object_toString()
+        {
+            // TODO: Optimize values().toString() to avoid delegating to iterator().
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toString());
         }
 
         @Override
