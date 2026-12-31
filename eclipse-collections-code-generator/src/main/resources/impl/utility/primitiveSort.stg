@@ -149,7 +149,7 @@ public final class <name>QuickSort
                     array[i + 1] = array[i];
                     i--;
                 }
-                while (i \> -1 && comparator.compare(key, array[i]) \< 0);
+                while (i \>= left && comparator.compare(key, array[i]) \< 0);
 
                 array[i + 1] = key;
             }
