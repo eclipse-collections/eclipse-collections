@@ -691,7 +691,8 @@ public class OrderedHashMap<K, V>
             {
                 K key = this.toNonSentinel(this.orderedKeyValues[i]);
                 V value = (V) this.orderedKeyValues[i + 1];
-                this.orderedKeyValues[i + 1] = function.apply(key, value);
+                V newValue = function.apply(key, value);
+                this.orderedKeyValues[i + 1] = newValue;
                 count++;
             }
         }

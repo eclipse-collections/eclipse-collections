@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -582,6 +583,42 @@ public class OrderedHashMapTest implements MutableOrderedMapTestCase
         assertEquals(Integer.valueOf(10), exceptionMap.get("A"));
         assertEquals(Integer.valueOf(2), exceptionMap.get("B"));
         assertEquals(Integer.valueOf(3), exceptionMap.get("C"));
+
+        // Entries are visited in order, skipping removed ones
+        OrderedHashMap<String, Integer> tombstoneMap = OrderedHashMap.newWithKeysValues("C", 3, "A", 1, "D", 4, "B", 2);
+        tombstoneMap.removeKey("C");
+        tombstoneMap.removeKey("D");
+        List<String> visited = new ArrayList<>();
+        tombstoneMap.replaceAll((key, value) ->
+        {
+            visited.add(key + value);
+            return value * 10;
+        });
+        assertEquals(List.of("A1", "B2"), visited);
+        assertEquals("{A=10, B=20}", tombstoneMap.toString());
+
+        // Values are replaced in place, without hashing the keys
+        AtomicInteger hashCodeCalls = new AtomicInteger();
+        Object key = new Object()
+        {
+            @Override
+            public boolean equals(Object other)
+            {
+                return this == other;
+            }
+
+            @Override
+            public int hashCode()
+            {
+                hashCodeCalls.incrementAndGet();
+                return 1;
+            }
+        };
+        OrderedHashMap<Object, Integer> hashCodeMap = OrderedHashMap.newWithKeysValues(key, 1);
+        assertEquals(1, hashCodeCalls.get());
+        hashCodeMap.replaceAll((k, v) -> v + 1);
+        assertEquals(1, hashCodeCalls.get());
+        assertEquals(List.of(2), hashCodeMap.toList());
     }
 
     @Test
