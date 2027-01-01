@@ -2107,6 +2107,7 @@ public class ConcurrentHashMapUnsafe<K, V>
             }
             if (this.resizers.get() > 0)
             {
+                boolean interrupted = false;
                 synchronized (this)
                 {
                     while (this.resizers.get() > 0)
@@ -2117,9 +2118,15 @@ public class ConcurrentHashMapUnsafe<K, V>
                         }
                         catch (InterruptedException e)
                         {
-                            //ginore
+                            // Keep waiting: the caller can't continue until every resizer is done.
+                            interrupted = true;
                         }
                     }
+                }
+                if (interrupted)
+                {
+                    // Restore the interrupt status that wait() cleared, so the caller still sees it.
+                    Thread.currentThread().interrupt();
                 }
             }
         }

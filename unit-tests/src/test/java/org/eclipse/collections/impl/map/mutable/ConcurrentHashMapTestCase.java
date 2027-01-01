@@ -10,6 +10,8 @@
 
 package org.eclipse.collections.impl.map.mutable;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Spliterator;
@@ -18,6 +20,10 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.stream.IntStream;
 
 import org.eclipse.collections.api.factory.Lists;
@@ -33,6 +39,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public abstract class ConcurrentHashMapTestCase extends MutableMapTestCase
@@ -215,6 +222,58 @@ public abstract class ConcurrentHashMapTestCase extends MutableMapTestCase
                                 .boxed()
                                 .peek(i -> randomWait())
                                 .forEach(i -> eclipseMap.put(i, String.valueOf(i))))).join();
+    }
+
+    /**
+     * A thread that waits for a resize to finish must not lose its interrupt status.
+     * See <a href="https://github.com/eclipse-collections/eclipse-collections/issues/2010">#2010</a>.
+     */
+    @Test
+    public void waitForAllResizersPreservesInterruptStatus() throws Exception
+    {
+        Class<?> resizeContainerClass = Class.forName(this.newMap().getClass().getName() + "$ResizeContainer");
+        Constructor<?> constructor = resizeContainerClass.getDeclaredConstructors()[0];
+        constructor.setAccessible(true);
+        Object nextArray = constructor.getParameterTypes()[0] == AtomicReferenceArray.class
+                ? new AtomicReferenceArray<>(16)
+                : new Object[16];
+        // A new container starts with one active resizer, so waitForAllResizers() blocks until it is released.
+        Object resizeContainer = constructor.newInstance(nextArray, 8);
+        Method waitForAllResizers = resizeContainerClass.getDeclaredMethod("waitForAllResizers");
+        waitForAllResizers.setAccessible(true);
+        Method decrementResizerAndNotify = resizeContainerClass.getDeclaredMethod("decrementResizerAndNotify");
+        decrementResizerAndNotify.setAccessible(true);
+
+        AtomicBoolean interruptedAfterWait = new AtomicBoolean();
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+        Thread waiter = new Thread(() ->
+        {
+            Thread.currentThread().interrupt();
+            try
+            {
+                waitForAllResizers.invoke(resizeContainer);
+                interruptedAfterWait.set(Thread.currentThread().isInterrupted());
+            }
+            catch (Throwable t)
+            {
+                failure.set(t);
+            }
+        });
+        waiter.start();
+
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        while (waiter.isAlive() && waiter.getState() != Thread.State.WAITING && System.nanoTime() < deadline)
+        {
+            Thread.yield();
+        }
+        assertEquals(Thread.State.WAITING, waiter.getState());
+
+        decrementResizerAndNotify.invoke(resizeContainer);
+        waiter.join(TimeUnit.SECONDS.toMillis(10));
+
+        assertFalse(waiter.isAlive());
+        assertNull(failure.get());
+        assertTrue(interruptedAfterWait.get(), "The interrupt status was cleared while waiting for resizers");
     }
 
     private static void randomWait()
