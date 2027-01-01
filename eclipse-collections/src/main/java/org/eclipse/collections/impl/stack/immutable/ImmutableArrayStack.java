@@ -191,7 +191,7 @@ final class ImmutableArrayStack<T> implements ImmutableStack<T>, Serializable
         MutableList<T> newDelegate = this.delegate.clone();
         while (count > 0)
         {
-            newDelegate.remove(this.delegate.size() - 1);
+            newDelegate.remove(newDelegate.size() - 1);
             count--;
         }
         return new ImmutableArrayStack<>(newDelegate);
