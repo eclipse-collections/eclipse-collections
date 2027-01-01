@@ -73,6 +73,13 @@ public class UnmodifiableMutableOrderedMapTest
 
     @Override
     @Test
+    public void Map_replaceAll()
+    {
+        UnmodifiableMutableMapIterableTestCase.super.Map_replaceAll();
+    }
+
+    @Override
+    @Test
     public void Iterable_remove()
     {
         UnmodifiableMutableMapIterableTestCase.super.Iterable_remove();

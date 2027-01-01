@@ -773,6 +773,13 @@ public interface MapTestCase extends OrderingTypeTrait
         assertTrue(map3.containsKey(3));
         assertEquals("2", map3.get(2));
         assertSize(3, map3);
+
+        if (this.supportsNullKeys())
+        {
+            Map<Integer, String> map4 = this.newWithKeysValues(1, "1", null, "2", 3, "3");
+            map4.replaceAll((k, v) -> v + k);
+            assertIterablesEqual(this.newWithKeysValues(1, "11", null, "2null", 3, "33"), map4);
+        }
     }
 
     @Test

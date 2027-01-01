@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.eclipse.collections.api.map.MapIterable;
 import org.eclipse.collections.api.map.MutableOrderedMap;
@@ -528,6 +529,36 @@ public class OrderedHashMapTest implements MutableOrderedMapTestCase
 
         assertEquals(OrderedHashMap.newWithKeysValues("A", 1, "B", 2, "D", 4, "E", 5), tombstoneMap);
         assertEquals("{A=1, B=2, D=4, E=5}", tombstoneMap.toString());
+    }
+
+    @Override
+    @Test
+    public void Map_replaceAll()
+    {
+        MutableOrderedMapTestCase.super.Map_replaceAll();
+
+        // Values are replaced in place, without hashing the keys
+        AtomicInteger hashCodeCalls = new AtomicInteger();
+        Object key = new Object()
+        {
+            @Override
+            public boolean equals(Object other)
+            {
+                return this == other;
+            }
+
+            @Override
+            public int hashCode()
+            {
+                hashCodeCalls.incrementAndGet();
+                return 1;
+            }
+        };
+        OrderedHashMap<Object, Integer> hashCodeMap = OrderedHashMap.newWithKeysValues(key, 1);
+        assertEquals(1, hashCodeCalls.get());
+        hashCodeMap.replaceAll((k, v) -> v + 1);
+        assertEquals(1, hashCodeCalls.get());
+        assertEquals(List.of(2), hashCodeMap.toList());
     }
 
     @Test
