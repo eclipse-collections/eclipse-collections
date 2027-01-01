@@ -121,6 +121,23 @@ public class <name>ArrayListTest extends Abstract<name>ListTestCase
         Verify.assertSize(3, this.list);
     }
 
+    @Test
+    public void removeIfAndAdd()
+    {
+        <name>ArrayList arrayList = this.classUnderTest();
+        assertTrue(arrayList.removeIf(value -> value > <(literal.(type))("1")>));
+        assertEquals(1, arrayList.size());
+
+        arrayList.add(<(literal.(type))("4")>);
+
+        assertEquals(
+            <name>ArrayList.newListWith(<["1", "4"]:(literal.(type))(); separator=", ">),
+            arrayList);
+        assertArrayEquals(
+            new <type>[]{<["1", "4"]:(literal.(type))(); separator=", ">},
+            arrayList.toArray()<(delta.(type))>);
+    }
+
     @Override
     @Test
     public void dotProduct()

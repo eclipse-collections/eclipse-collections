@@ -6,6 +6,7 @@
 
 ## Performance Improvements
 * `UnifiedMap` and `UnifiedMapWithHashingStrategy` now provide single-lookup overrides for `computeIfAbsent`, `computeIfPresent`, and `compute`, reducing hash lookups from 2–3 (Java default) to 1. ([#147](https://github.com/eclipse-collections/eclipse-collections/issues/147), [#500](https://github.com/eclipse-collections/eclipse-collections/issues/500))
+* Improved `removeIf()` in array-backed primitive lists by eliminating unnecessary zeroing of unused array elements. Unused elements in shared backing arrays are no longer reset to zero. ([#1723](https://github.com/eclipse-collections/eclipse-collections/issues/1723))
 
 ## Documentation Changes
 * Improved Javadoc for 'Sets' factory class ([#782](https://github.com/eclipse-collections/eclipse-collections/issues/782))
