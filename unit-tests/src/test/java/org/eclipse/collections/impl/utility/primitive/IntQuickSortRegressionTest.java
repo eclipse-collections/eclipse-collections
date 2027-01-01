@@ -15,6 +15,7 @@ import org.eclipse.collections.api.list.primitive.MutableIntList;
 import org.eclipse.collections.impl.list.primitive.IntInterval;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class IntQuickSortRegressionTest
@@ -41,5 +42,25 @@ public class IntQuickSortRegressionTest
         assertEquals(size, list.get(0));
         assertEquals(1, list.get(size - 1));
         assertEquals(IntInterval.oneTo(size).toList(), list.reverseThis());
+    }
+
+    @Test
+    public void sortSmallRangeLeavesSurroundingElementsUnchanged()
+    {
+        int[] values = {99, 2, 1, -1};
+
+        IntQuickSort.sort(values, 1, 2, Integer::compare);
+
+        assertArrayEquals(new int[]{99, 1, 2, -1}, values);
+    }
+
+    @Test
+    public void sortPartitionedRangeLeavesSurroundingElementsUnchanged()
+    {
+        int[] values = {99, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, -1};
+
+        IntQuickSort.sort(values, 1, 10, Integer::compare);
+
+        assertArrayEquals(new int[]{99, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -1}, values);
     }
 }
