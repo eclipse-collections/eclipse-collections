@@ -26,6 +26,7 @@ import static org.eclipse.collections.test.IterableTestCase.assertIterablesEqual
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public interface MutableOrderedMapTestCase extends OrderedMapIterableTestCase, MutableMapIterableTestCase, MutableOrderedIterableTestCase
@@ -35,6 +36,40 @@ public interface MutableOrderedMapTestCase extends OrderedMapIterableTestCase, M
 
     @Override
     <K, V> MutableOrderedMap<K, V> newWithKeysValues(Object... elements);
+
+    @Override
+    @Test
+    default void Map_replaceAll()
+    {
+        MutableMapIterableTestCase.super.Map_replaceAll();
+
+        // Entries before the exception are replaced, and the rest are unchanged
+        MutableOrderedMap<Integer, String> map = this.newWithKeysValues(3, "Three", 2, "Two", 1, "One");
+        assertThrows(IllegalStateException.class, () -> map.replaceAll((key, value) ->
+        {
+            if (key.equals(2))
+            {
+                throw new IllegalStateException();
+            }
+            return value + key;
+        }));
+        assertIterablesEqual(this.newWithKeysValues(3, "Three3", 2, "Two", 1, "One"), map);
+
+        if (this.allowsRemove())
+        {
+            MutableOrderedMap<Integer, String> withGaps = this.newWithKeysValues(4, "Four", 3, "Three", 2, "Two", 1, "One");
+            withGaps.removeKey(4);
+            withGaps.removeKey(2);
+            List<Integer> visited = new ArrayList<>();
+            withGaps.replaceAll((key, value) ->
+            {
+                visited.add(key);
+                return value + key;
+            });
+            assertEquals(List.of(3, 1), visited);
+            assertIterablesEqual(this.newWithKeysValues(3, "Three3", 1, "One1"), withGaps);
+        }
+    }
 
     @Override
     @Test

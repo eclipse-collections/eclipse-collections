@@ -34,7 +34,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -537,65 +536,6 @@ public class OrderedHashMapTest implements MutableOrderedMapTestCase
     public void Map_replaceAll()
     {
         MutableOrderedMapTestCase.super.Map_replaceAll();
-
-        OrderedHashMap<String, Integer> map = new OrderedHashMap<>();
-        map.put("A", 1);
-        map.put("B", 2);
-        map.put("C", 3);
-
-        // Replace all values.
-        map.replaceAll((key, value) -> value * 10);
-
-        assertEquals(Integer.valueOf(10), map.get("A"));
-        assertEquals(Integer.valueOf(20), map.get("B"));
-        assertEquals(Integer.valueOf(30), map.get("C"));
-        assertEquals(List.of("A", "B", "C"), new ArrayList<>(map.keySet()));
-
-        // Replacing values with null must not remove keys.
-        map.replaceAll((key, value) -> null);
-
-        assertEquals(3, map.size());
-        assertTrue(map.containsKey("A"));
-        assertTrue(map.containsKey("B"));
-        assertTrue(map.containsKey("C"));
-        assertNull(map.get("A"));
-
-        // An exception must leave previous entries modified
-        // and the current and subsequent entries unchanged.
-        OrderedHashMap<String, Integer> exceptionMap = new OrderedHashMap<>();
-        exceptionMap.put("A", 1);
-        exceptionMap.put("B", 2);
-        exceptionMap.put("C", 3);
-
-        RuntimeException exception = new RuntimeException("Test exception");
-
-        RuntimeException actual = assertThrows(
-                RuntimeException.class,
-                () -> exceptionMap.replaceAll((key, value) -> {
-                    if (key.equals("B"))
-                    {
-                        throw exception;
-                    }
-                    return value * 10;
-                }));
-
-        assertSame(exception, actual);
-        assertEquals(Integer.valueOf(10), exceptionMap.get("A"));
-        assertEquals(Integer.valueOf(2), exceptionMap.get("B"));
-        assertEquals(Integer.valueOf(3), exceptionMap.get("C"));
-
-        // Entries are visited in order, skipping removed ones
-        OrderedHashMap<String, Integer> tombstoneMap = OrderedHashMap.newWithKeysValues("C", 3, "A", 1, "D", 4, "B", 2);
-        tombstoneMap.removeKey("C");
-        tombstoneMap.removeKey("D");
-        List<String> visited = new ArrayList<>();
-        tombstoneMap.replaceAll((key, value) ->
-        {
-            visited.add(key + value);
-            return value * 10;
-        });
-        assertEquals(List.of("A1", "B2"), visited);
-        assertEquals("{A=10, B=20}", tombstoneMap.toString());
 
         // Values are replaced in place, without hashing the keys
         AtomicInteger hashCodeCalls = new AtomicInteger();
