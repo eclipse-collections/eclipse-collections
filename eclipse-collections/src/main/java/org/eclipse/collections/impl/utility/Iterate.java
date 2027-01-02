@@ -236,13 +236,13 @@ public final class Iterate
     @Iterating
     public static <T> void forEach(Iterable<T> iterable, Procedure<? super T> procedure)
     {
-        if (iterable instanceof InternalIterable)
+        if (iterable instanceof InternalIterable<T> internalIterable)
         {
-            ((InternalIterable<T>) iterable).forEach(procedure);
+            internalIterable.forEach(procedure);
         }
-        else if (iterable instanceof BatchIterable)
+        else if (iterable instanceof BatchIterable batchIterable)
         {
-            ((BatchIterable<T>) iterable).forEach(procedure);
+            batchIterable.forEach(procedure);
         }
         else if (iterable != null)
         {
@@ -276,17 +276,17 @@ public final class Iterate
             Procedure2<? super T, ? super P> procedure,
             P parameter)
     {
-        if (iterable instanceof InternalIterable)
+        if (iterable instanceof InternalIterable<T> internalIterable)
         {
-            ((InternalIterable<T>) iterable).forEachWith(procedure, parameter);
+            internalIterable.forEachWith(procedure, parameter);
         }
-        else if (iterable instanceof ArrayList)
+        else if (iterable instanceof ArrayList<T> arrayList)
         {
-            ArrayListIterate.forEachWith((ArrayList<T>) iterable, procedure, parameter);
+            ArrayListIterate.forEachWith(arrayList, procedure, parameter);
         }
-        else if (iterable instanceof List)
+        else if (iterable instanceof List<T> list)
         {
-            ListIterate.forEachWith((List<T>) iterable, procedure, parameter);
+            ListIterate.forEachWith(list, procedure, parameter);
         }
         else if (iterable != null)
         {
@@ -310,17 +310,17 @@ public final class Iterate
     @Iterating
     public static <T> void forEachWithIndex(Iterable<T> iterable, ObjectIntProcedure<? super T> objectIntProcedure)
     {
-        if (iterable instanceof InternalIterable)
+        if (iterable instanceof InternalIterable<T> internalIterable)
         {
-            ((InternalIterable<T>) iterable).forEachWithIndex(objectIntProcedure);
+            internalIterable.forEachWithIndex(objectIntProcedure);
         }
-        else if (iterable instanceof ArrayList)
+        else if (iterable instanceof ArrayList<T> arrayList)
         {
-            ArrayListIterate.forEachWithIndex((ArrayList<T>) iterable, objectIntProcedure);
+            ArrayListIterate.forEachWithIndex(arrayList, objectIntProcedure);
         }
-        else if (iterable instanceof List)
+        else if (iterable instanceof List<T> list)
         {
-            ListIterate.forEachWithIndex((List<T>) iterable, objectIntProcedure);
+            ListIterate.forEachWithIndex(list, objectIntProcedure);
         }
         else if (iterable != null)
         {
@@ -344,24 +344,24 @@ public final class Iterate
     @Filtering
     public static <T> Collection<T> select(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).select(predicate);
+            return mutableCollection.select(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.select((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.select(arrayList, predicate);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.select((List<T>) iterable, predicate);
+            return ListIterate.select(list, predicate);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.select(
                     iterable,
                     predicate,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection));
         }
         if (iterable != null)
         {
@@ -385,25 +385,25 @@ public final class Iterate
             Predicate2<? super T, ? super IV> predicate,
             IV parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).selectWith(predicate, parameter);
+            return mutableCollection.selectWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.selectWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.selectWith(arrayList, predicate, parameter);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.selectWith((List<T>) iterable, predicate, parameter);
+            return ListIterate.selectWith(list, predicate, parameter);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.selectWith(
                     iterable,
                     predicate,
                     parameter,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection));
         }
         if (iterable != null)
         {
@@ -427,17 +427,17 @@ public final class Iterate
             Predicate2<? super T, ? super IV> predicate,
             IV injectedValue)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).selectAndRejectWith(predicate, injectedValue);
+            return mutableCollection.selectAndRejectWith(predicate, injectedValue);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.selectAndRejectWith((ArrayList<T>) iterable, predicate, injectedValue);
+            return ArrayListIterate.selectAndRejectWith(arrayList, predicate, injectedValue);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.selectAndRejectWith((List<T>) iterable, predicate, injectedValue);
+            return ListIterate.selectAndRejectWith(list, predicate, injectedValue);
         }
         if (iterable != null)
         {
@@ -458,17 +458,17 @@ public final class Iterate
     @Filtering
     public static <T> PartitionIterable<T> partition(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable<?>)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).partition(predicate);
+            return richIterable.partition(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.partition((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.partition(arrayList, predicate);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.partition((List<T>) iterable, predicate);
+            return ListIterate.partition(list, predicate);
         }
         if (iterable != null)
         {
@@ -491,17 +491,17 @@ public final class Iterate
     @Filtering
     public static <T, P> PartitionIterable<T> partitionWith(Iterable<T> iterable, Predicate2<? super T, ? super P> predicate, P parameter)
     {
-        if (iterable instanceof RichIterable<?>)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).partitionWith(predicate, parameter);
+            return richIterable.partitionWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.partitionWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.partitionWith(arrayList, predicate, parameter);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.partitionWith((List<T>) iterable, predicate, parameter);
+            return ListIterate.partitionWith(list, predicate, parameter);
         }
         if (iterable != null)
         {
@@ -553,17 +553,17 @@ public final class Iterate
     @Counting
     public static <T> int count(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).count(predicate);
+            return richIterable.count(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.count((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.count(arrayList, predicate);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.count((List<T>) iterable, predicate);
+            return ListIterate.count(list, predicate);
         }
         if (iterable != null)
         {
@@ -585,17 +585,17 @@ public final class Iterate
             Predicate2<? super T, ? super IV> predicate,
             IV injectedValue)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).countWith(predicate, injectedValue);
+            return mutableCollection.countWith(predicate, injectedValue);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.countWith((ArrayList<T>) iterable, predicate, injectedValue);
+            return ArrayListIterate.countWith(arrayList, predicate, injectedValue);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.countWith((List<T>) iterable, predicate, injectedValue);
+            return ListIterate.countWith(list, predicate, injectedValue);
         }
         if (iterable != null)
         {
@@ -613,25 +613,25 @@ public final class Iterate
             Predicate<? super T> predicate,
             Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectIf(predicate, function);
+            return mutableCollection.collectIf(predicate, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectIf((ArrayList<T>) iterable, predicate, function);
+            return ArrayListIterate.collectIf(arrayList, predicate, function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectIf((List<T>) iterable, predicate, function);
+            return ListIterate.collectIf(list, predicate, function);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.collectIf(
                     iterable,
                     predicate,
                     function,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection));
         }
         if (iterable != null)
         {
@@ -651,17 +651,17 @@ public final class Iterate
             Function<? super T, ? extends V> function,
             R target)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).collectIf(predicate, function, target);
+            return richIterable.collectIf(predicate, function, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectIf((ArrayList<T>) iterable, predicate, function, target);
+            return ArrayListIterate.collectIf(arrayList, predicate, function, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectIf((List<T>) iterable, predicate, function, target);
+            return ListIterate.collectIf(list, predicate, function, target);
         }
         if (iterable != null)
         {
@@ -690,17 +690,17 @@ public final class Iterate
             Predicate<? super T> predicate,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).select(predicate, targetCollection);
+            return richIterable.select(predicate, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.select((ArrayList<T>) iterable, predicate, targetCollection);
+            return ArrayListIterate.select(arrayList, predicate, targetCollection);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.select((List<T>) iterable, predicate, targetCollection);
+            return ListIterate.select(list, predicate, targetCollection);
         }
         if (iterable != null)
         {
@@ -719,17 +719,17 @@ public final class Iterate
             P parameter,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).selectWith(predicate, parameter, targetCollection);
+            return richIterable.selectWith(predicate, parameter, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.selectWith((ArrayList<T>) iterable, predicate, parameter, targetCollection);
+            return ArrayListIterate.selectWith(arrayList, predicate, parameter, targetCollection);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.selectWith((List<T>) iterable, predicate, parameter, targetCollection);
+            return ListIterate.selectWith(list, predicate, parameter, targetCollection);
         }
         if (iterable != null)
         {
@@ -751,20 +751,20 @@ public final class Iterate
     @Filtering
     public static <T> Collection<T> take(Iterable<T> iterable, int count)
     {
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.take((ArrayList<T>) iterable, count);
+            return ArrayListIterate.take(arrayList, count);
         }
         if (iterable instanceof RandomAccess)
         {
             return RandomAccessListIterate.take((List<T>) iterable, count);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.take(
                     iterable,
                     count,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable, count));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection, count));
         }
         if (iterable != null)
         {
@@ -785,20 +785,20 @@ public final class Iterate
     @Filtering
     public static <T> Collection<T> drop(Iterable<T> iterable, int count)
     {
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.drop((ArrayList<T>) iterable, count);
+            return ArrayListIterate.drop(arrayList, count);
         }
         if (iterable instanceof RandomAccess)
         {
             return RandomAccessListIterate.drop((List<T>) iterable, count);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.drop(
                     iterable,
                     count,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable, count));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection, count));
         }
         if (iterable != null)
         {
@@ -825,24 +825,24 @@ public final class Iterate
     @Filtering
     public static <T> Collection<T> reject(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).reject(predicate);
+            return mutableCollection.reject(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.reject((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.reject(arrayList, predicate);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.reject((List<T>) iterable, predicate);
+            return ListIterate.reject(list, predicate);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.reject(
                     iterable,
                     predicate,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection));
         }
         if (iterable != null)
         {
@@ -935,17 +935,17 @@ public final class Iterate
     @Mutating
     public static <T> boolean removeIf(Iterable<T> iterable, java.util.function.Predicate<? super T> predicate)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).removeIf(predicate);
+            return mutableCollection.removeIf(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.removeIf((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.removeIf(arrayList, predicate);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.removeIf((List<T>) iterable, predicate);
+            return ListIterate.removeIf(list, predicate);
         }
         if (iterable != null)
         {
@@ -963,17 +963,17 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).removeIfWith(predicate, parameter);
+            return mutableCollection.removeIfWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.removeIfWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.removeIfWith(arrayList, predicate, parameter);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.removeIfWith((List<T>) iterable, predicate, parameter);
+            return ListIterate.removeIfWith(list, predicate, parameter);
         }
         if (iterable != null)
         {
@@ -997,25 +997,25 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).rejectWith(predicate, parameter);
+            return mutableCollection.rejectWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.rejectWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.rejectWith(arrayList, predicate, parameter);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.rejectWith((List<T>) iterable, predicate, parameter);
+            return ListIterate.rejectWith(list, predicate, parameter);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.rejectWith(
                     iterable,
                     predicate,
                     parameter,
-                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew((Collection<T>) iterable));
+                    DefaultSpeciesNewStrategy.INSTANCE.speciesNew(collection));
         }
         if (iterable != null)
         {
@@ -1045,17 +1045,17 @@ public final class Iterate
             Predicate<? super T> predicate,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).reject(predicate, targetCollection);
+            return richIterable.reject(predicate, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.reject((ArrayList<T>) iterable, predicate, targetCollection);
+            return ArrayListIterate.reject(arrayList, predicate, targetCollection);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.reject((List<T>) iterable, predicate, targetCollection);
+            return ListIterate.reject(list, predicate, targetCollection);
         }
         if (iterable != null)
         {
@@ -1074,14 +1074,14 @@ public final class Iterate
             P parameter,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).rejectWith(predicate, parameter, targetCollection);
+            return richIterable.rejectWith(predicate, parameter, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
             return ArrayListIterate.rejectWith(
-                    (ArrayList<T>) iterable,
+                    arrayList,
                     predicate,
                     parameter,
                     targetCollection);
@@ -1169,26 +1169,26 @@ public final class Iterate
             Iterable<T> iterable,
             Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collect(function);
+            return mutableCollection.collect(function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collect((ArrayList<T>) iterable, function);
+            return ArrayListIterate.collect(arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
             return RandomAccessListIterate.collect((List<T>) iterable, function);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.collect(
                     iterable,
                     function,
                     DefaultSpeciesNewStrategy.INSTANCE.speciesNew(
-                            (Collection<T>) iterable,
-                            ((Collection<T>) iterable).size()));
+                            collection,
+                            collection.size()));
         }
         if (iterable != null)
         {
@@ -1213,13 +1213,13 @@ public final class Iterate
             Function<? super T, ? extends A> function,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).collect(function, targetCollection);
+            return richIterable.collect(function, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collect((ArrayList<T>) iterable, function, targetCollection);
+            return ArrayListIterate.collect(arrayList, function, targetCollection);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -1246,17 +1246,17 @@ public final class Iterate
             Iterable<T> iterable,
             BooleanFunction<? super T> booleanFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectBoolean(booleanFunction);
+            return mutableCollection.collectBoolean(booleanFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectBoolean((ArrayList<T>) iterable, booleanFunction);
+            return ArrayListIterate.collectBoolean(arrayList, booleanFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectBoolean((List<T>) iterable, booleanFunction);
+            return ListIterate.collectBoolean(list, booleanFunction);
         }
         if (iterable != null)
         {
@@ -1281,17 +1281,17 @@ public final class Iterate
             BooleanFunction<? super T> booleanFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectBoolean(booleanFunction, target);
+            return mutableCollection.collectBoolean(booleanFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectBoolean((ArrayList<T>) iterable, booleanFunction, target);
+            return ArrayListIterate.collectBoolean(arrayList, booleanFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectBoolean((List<T>) iterable, booleanFunction, target);
+            return ListIterate.collectBoolean(list, booleanFunction, target);
         }
         if (iterable != null)
         {
@@ -1314,17 +1314,17 @@ public final class Iterate
             Iterable<T> iterable,
             ByteFunction<? super T> byteFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectByte(byteFunction);
+            return mutableCollection.collectByte(byteFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectByte((ArrayList<T>) iterable, byteFunction);
+            return ArrayListIterate.collectByte(arrayList, byteFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectByte((List<T>) iterable, byteFunction);
+            return ListIterate.collectByte(list, byteFunction);
         }
         if (iterable != null)
         {
@@ -1349,17 +1349,17 @@ public final class Iterate
             ByteFunction<? super T> byteFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectByte(byteFunction, target);
+            return mutableCollection.collectByte(byteFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectByte((ArrayList<T>) iterable, byteFunction, target);
+            return ArrayListIterate.collectByte(arrayList, byteFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectByte((List<T>) iterable, byteFunction, target);
+            return ListIterate.collectByte(list, byteFunction, target);
         }
         if (iterable != null)
         {
@@ -1382,17 +1382,17 @@ public final class Iterate
             Iterable<T> iterable,
             CharFunction<? super T> charFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectChar(charFunction);
+            return mutableCollection.collectChar(charFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectChar((ArrayList<T>) iterable, charFunction);
+            return ArrayListIterate.collectChar(arrayList, charFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectChar((List<T>) iterable, charFunction);
+            return ListIterate.collectChar(list, charFunction);
         }
         if (iterable != null)
         {
@@ -1416,17 +1416,17 @@ public final class Iterate
             CharFunction<? super T> charFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectChar(charFunction, target);
+            return mutableCollection.collectChar(charFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectChar((ArrayList<T>) iterable, charFunction, target);
+            return ArrayListIterate.collectChar(arrayList, charFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectChar((List<T>) iterable, charFunction, target);
+            return ListIterate.collectChar(list, charFunction, target);
         }
         if (iterable != null)
         {
@@ -1449,17 +1449,17 @@ public final class Iterate
             Iterable<T> iterable,
             DoubleFunction<? super T> doubleFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectDouble(doubleFunction);
+            return mutableCollection.collectDouble(doubleFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectDouble((ArrayList<T>) iterable, doubleFunction);
+            return ArrayListIterate.collectDouble(arrayList, doubleFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectDouble((List<T>) iterable, doubleFunction);
+            return ListIterate.collectDouble(list, doubleFunction);
         }
         if (iterable != null)
         {
@@ -1484,17 +1484,17 @@ public final class Iterate
             DoubleFunction<? super T> doubleFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectDouble(doubleFunction, target);
+            return mutableCollection.collectDouble(doubleFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectDouble((ArrayList<T>) iterable, doubleFunction, target);
+            return ArrayListIterate.collectDouble(arrayList, doubleFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectDouble((List<T>) iterable, doubleFunction, target);
+            return ListIterate.collectDouble(list, doubleFunction, target);
         }
         if (iterable != null)
         {
@@ -1517,17 +1517,17 @@ public final class Iterate
             Iterable<T> iterable,
             FloatFunction<? super T> floatFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectFloat(floatFunction);
+            return mutableCollection.collectFloat(floatFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectFloat((ArrayList<T>) iterable, floatFunction);
+            return ArrayListIterate.collectFloat(arrayList, floatFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectFloat((List<T>) iterable, floatFunction);
+            return ListIterate.collectFloat(list, floatFunction);
         }
         if (iterable != null)
         {
@@ -1552,17 +1552,17 @@ public final class Iterate
             FloatFunction<? super T> floatFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectFloat(floatFunction, target);
+            return mutableCollection.collectFloat(floatFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectFloat((ArrayList<T>) iterable, floatFunction, target);
+            return ArrayListIterate.collectFloat(arrayList, floatFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectFloat((List<T>) iterable, floatFunction, target);
+            return ListIterate.collectFloat(list, floatFunction, target);
         }
         if (iterable != null)
         {
@@ -1585,17 +1585,17 @@ public final class Iterate
             Iterable<T> iterable,
             IntFunction<? super T> intFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectInt(intFunction);
+            return mutableCollection.collectInt(intFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectInt((ArrayList<T>) iterable, intFunction);
+            return ArrayListIterate.collectInt(arrayList, intFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectInt((List<T>) iterable, intFunction);
+            return ListIterate.collectInt(list, intFunction);
         }
         if (iterable != null)
         {
@@ -1620,17 +1620,17 @@ public final class Iterate
             IntFunction<? super T> intFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectInt(intFunction, target);
+            return mutableCollection.collectInt(intFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectInt((ArrayList<T>) iterable, intFunction, target);
+            return ArrayListIterate.collectInt(arrayList, intFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectInt((List<T>) iterable, intFunction, target);
+            return ListIterate.collectInt(list, intFunction, target);
         }
         if (iterable != null)
         {
@@ -1653,17 +1653,17 @@ public final class Iterate
             Iterable<T> iterable,
             LongFunction<? super T> longFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectLong(longFunction);
+            return mutableCollection.collectLong(longFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectLong((ArrayList<T>) iterable, longFunction);
+            return ArrayListIterate.collectLong(arrayList, longFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectLong((List<T>) iterable, longFunction);
+            return ListIterate.collectLong(list, longFunction);
         }
         if (iterable != null)
         {
@@ -1688,17 +1688,17 @@ public final class Iterate
             LongFunction<? super T> longFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectLong(longFunction, target);
+            return mutableCollection.collectLong(longFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectLong((ArrayList<T>) iterable, longFunction, target);
+            return ArrayListIterate.collectLong(arrayList, longFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectLong((List<T>) iterable, longFunction, target);
+            return ListIterate.collectLong(list, longFunction, target);
         }
         if (iterable != null)
         {
@@ -1721,17 +1721,17 @@ public final class Iterate
             Iterable<T> iterable,
             ShortFunction<? super T> shortFunction)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectShort(shortFunction);
+            return mutableCollection.collectShort(shortFunction);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectShort((ArrayList<T>) iterable, shortFunction);
+            return ArrayListIterate.collectShort(arrayList, shortFunction);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectShort((List<T>) iterable, shortFunction);
+            return ListIterate.collectShort(list, shortFunction);
         }
         if (iterable != null)
         {
@@ -1756,17 +1756,17 @@ public final class Iterate
             ShortFunction<? super T> shortFunction,
             R target)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectShort(shortFunction, target);
+            return mutableCollection.collectShort(shortFunction, target);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectShort((ArrayList<T>) iterable, shortFunction, target);
+            return ArrayListIterate.collectShort(arrayList, shortFunction, target);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectShort((List<T>) iterable, shortFunction, target);
+            return ListIterate.collectShort(list, shortFunction, target);
         }
         if (iterable != null)
         {
@@ -1783,26 +1783,26 @@ public final class Iterate
             Iterable<T> iterable,
             Function<? super T, ? extends Iterable<V>> function)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).flatCollect(function);
+            return mutableCollection.flatCollect(function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.flatCollect((ArrayList<T>) iterable, function);
+            return ArrayListIterate.flatCollect(arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
             return RandomAccessListIterate.flatCollect((List<T>) iterable, function);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.flatCollect(
                     iterable,
                     function,
                     DefaultSpeciesNewStrategy.INSTANCE.speciesNew(
-                            (Collection<T>) iterable,
-                            ((Collection<T>) iterable).size()));
+                            collection,
+                            collection.size()));
         }
         if (iterable != null)
         {
@@ -1820,13 +1820,13 @@ public final class Iterate
             Function<? super T, ? extends Iterable<A>> function,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).flatCollect(function, targetCollection);
+            return richIterable.flatCollect(function, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.flatCollect((ArrayList<T>) iterable, function, targetCollection);
+            return ArrayListIterate.flatCollect(arrayList, function, targetCollection);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -1848,27 +1848,27 @@ public final class Iterate
             Function2<? super T, ? super P, ? extends A> function,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).collectWith(function, parameter);
+            return mutableCollection.collectWith(function, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectWith((ArrayList<T>) iterable, function, parameter);
+            return ArrayListIterate.collectWith(arrayList, function, parameter);
         }
-        if (iterable instanceof List<?>)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.collectWith((List<T>) iterable, function, parameter);
+            return ListIterate.collectWith(list, function, parameter);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.collectWith(
                     iterable,
                     function,
                     parameter,
                     DefaultSpeciesNewStrategy.INSTANCE.speciesNew(
-                            (Collection<T>) iterable,
-                            ((Collection<T>) iterable).size()));
+                            collection,
+                            collection.size()));
         }
         if (iterable != null)
         {
@@ -1887,13 +1887,13 @@ public final class Iterate
             P parameter,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).collectWith(function, parameter, targetCollection);
+            return richIterable.collectWith(function, parameter, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.collectWith((ArrayList<T>) iterable, function, parameter, targetCollection);
+            return ArrayListIterate.collectWith(arrayList, function, parameter, targetCollection);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -1940,21 +1940,21 @@ public final class Iterate
     @Finding
     public static <T> T getFirst(Iterable<T> iterable)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).getFirst();
+            return richIterable.getFirst();
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.getFirst((List<T>) iterable);
+            return ListIterate.getFirst(list);
         }
-        if (iterable instanceof SortedSet && !((SortedSet<T>) iterable).isEmpty())
+        if (iterable instanceof SortedSet<T> sortedSet && !sortedSet.isEmpty())
         {
-            return ((SortedSet<T>) iterable).first();
+            return sortedSet.first();
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
-            return Iterate.isEmpty(iterable) ? null : iterable.iterator().next();
+            return Iterate.isEmpty(collection) ? null : collection.iterator().next();
         }
         if (iterable != null)
         {
@@ -2006,9 +2006,9 @@ public final class Iterate
     @Finding
     public static <T> T getLast(Iterable<T> iterable)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).getLast();
+            return richIterable.getLast();
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2018,9 +2018,9 @@ public final class Iterate
         {
             return ((SortedSet<T>) iterable).last();
         }
-        if (iterable instanceof LinkedList && !((LinkedList<T>) iterable).isEmpty())
+        if (iterable instanceof LinkedList<T> linkedList && !linkedList.isEmpty())
         {
-            return ((LinkedList<T>) iterable).getLast();
+            return linkedList.getLast();
         }
         if (iterable != null)
         {
@@ -2041,13 +2041,13 @@ public final class Iterate
     @Finding
     public static <T> T detect(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).detect(predicate);
+            return richIterable.detect(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detect((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.detect(arrayList, predicate);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2075,13 +2075,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).detectWith(predicate, parameter);
+            return mutableCollection.detectWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detectWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.detectWith(arrayList, predicate, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2111,13 +2111,13 @@ public final class Iterate
     @Finding
     public static <T> Optional<T> detectOptional(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).detectOptional(predicate);
+            return richIterable.detectOptional(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detectOptional((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.detectOptional(arrayList, predicate);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2151,13 +2151,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).detectWithOptional(predicate, parameter);
+            return mutableCollection.detectWithOptional(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detectWithOptional((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.detectWithOptional(arrayList, predicate, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2202,13 +2202,13 @@ public final class Iterate
     @Finding
     public static <T> int detectIndex(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof ArrayList<?>)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detectIndex((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.detectIndex(arrayList, predicate);
         }
-        if (iterable instanceof List<?>)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.detectIndex((List<T>) iterable, predicate);
+            return ListIterate.detectIndex(list, predicate);
         }
         if (iterable != null)
         {
@@ -2226,13 +2226,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof ArrayList<?>)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.detectIndexWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.detectIndexWith(arrayList, predicate, parameter);
         }
-        if (iterable instanceof List<?>)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.detectIndexWith((List<T>) iterable, predicate, parameter);
+            return ListIterate.detectIndexWith(list, predicate, parameter);
         }
         if (iterable != null)
         {
@@ -2249,9 +2249,9 @@ public final class Iterate
     @Aggregating
     public static <T, A, R> R reduceInPlace(Iterable<T> iterable, Collector<? super T, A, R> collector)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).reduceInPlace(collector);
+            return richIterable.reduceInPlace(collector);
         }
         A mutableResult = collector.supplier().get();
         BiConsumer<A, ? super T> accumulator = collector.accumulator();
@@ -2268,9 +2268,9 @@ public final class Iterate
     @Aggregating
     public static <T, R> R reduceInPlace(Iterable<T> iterable, Supplier<R> supplier, BiConsumer<R, ? super T> accumulator)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).reduceInPlace(supplier, accumulator);
+            return richIterable.reduceInPlace(supplier, accumulator);
         }
         R result = supplier.get();
         Iterate.forEach(iterable, each -> accumulator.accept(result, each));
@@ -2286,13 +2286,13 @@ public final class Iterate
             Iterable<T> iterable,
             Function2<? super IV, ? super T, ? extends IV> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).injectInto(injectValue, function);
+            return richIterable.injectInto(injectValue, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectInto(injectValue, (ArrayList<T>) iterable, function);
+            return ArrayListIterate.injectInto(injectValue, arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2314,13 +2314,13 @@ public final class Iterate
             Iterable<T> iterable,
             IntObjectToIntFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).injectIntoInt(injectValue, function);
+            return richIterable.injectIntoInt(injectValue, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectInto(injectValue, (ArrayList<T>) iterable, function);
+            return ArrayListIterate.injectInto(injectValue, arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2342,13 +2342,13 @@ public final class Iterate
             Iterable<T> iterable,
             LongObjectToLongFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).injectIntoLong(injectValue, function);
+            return richIterable.injectIntoLong(injectValue, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectInto(injectValue, (ArrayList<T>) iterable, function);
+            return ArrayListIterate.injectInto(injectValue, arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2370,13 +2370,13 @@ public final class Iterate
             Iterable<T> iterable,
             DoubleObjectToDoubleFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).injectIntoDouble(injectValue, function);
+            return richIterable.injectIntoDouble(injectValue, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectInto(injectValue, (ArrayList<T>) iterable, function);
+            return ArrayListIterate.injectInto(injectValue, arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2398,13 +2398,13 @@ public final class Iterate
             Iterable<T> iterable,
             FloatObjectToFloatFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).injectIntoFloat(injectValue, function);
+            return richIterable.injectIntoFloat(injectValue, function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectInto(injectValue, (ArrayList<T>) iterable, function);
+            return ArrayListIterate.injectInto(injectValue, arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2423,13 +2423,13 @@ public final class Iterate
     @Aggregating
     public static <T> long sumOfInt(Iterable<T> iterable, IntFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumOfInt(function);
+            return richIterable.sumOfInt(function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfInt((List<T>) iterable, function);
+            return ListIterate.sumOfInt(list, function);
         }
         if (iterable != null)
         {
@@ -2444,13 +2444,13 @@ public final class Iterate
     @Aggregating
     public static <T> long sumOfLong(Iterable<T> iterable, LongFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumOfLong(function);
+            return richIterable.sumOfLong(function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfLong((List<T>) iterable, function);
+            return ListIterate.sumOfLong(list, function);
         }
         if (iterable != null)
         {
@@ -2465,13 +2465,13 @@ public final class Iterate
     @Aggregating
     public static <T> double sumOfFloat(Iterable<T> iterable, FloatFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumOfFloat(function);
+            return richIterable.sumOfFloat(function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfFloat((List<T>) iterable, function);
+            return ListIterate.sumOfFloat(list, function);
         }
         if (iterable != null)
         {
@@ -2486,13 +2486,13 @@ public final class Iterate
     @Aggregating
     public static <T> double sumOfDouble(Iterable<T> iterable, DoubleFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumOfDouble(function);
+            return richIterable.sumOfDouble(function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfDouble((List<T>) iterable, function);
+            return ListIterate.sumOfDouble(list, function);
         }
         if (iterable != null)
         {
@@ -2509,9 +2509,9 @@ public final class Iterate
     @Aggregating
     public static <T> BigDecimal sumOfBigDecimal(Iterable<T> iterable, Function<? super T, BigDecimal> function)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfBigDecimal((List<T>) iterable, function);
+            return ListIterate.sumOfBigDecimal(list, function);
         }
         if (iterable != null)
         {
@@ -2528,9 +2528,9 @@ public final class Iterate
     @Aggregating
     public static <T> BigInteger sumOfBigInteger(Iterable<T> iterable, Function<? super T, BigInteger> function)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumOfBigInteger((List<T>) iterable, function);
+            return ListIterate.sumOfBigInteger(list, function);
         }
         if (iterable != null)
         {
@@ -2547,9 +2547,9 @@ public final class Iterate
     @Aggregating
     public static <V, T> MutableMap<V, BigDecimal> sumByBigDecimal(Iterable<T> iterable, Function<T, V> groupBy, Function<? super T, BigDecimal> function)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByBigDecimal((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByBigDecimal(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2566,9 +2566,9 @@ public final class Iterate
     @Aggregating
     public static <V, T> MutableMap<V, BigInteger> sumByBigInteger(Iterable<T> iterable, Function<T, V> groupBy, Function<? super T, BigInteger> function)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByBigInteger((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByBigInteger(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2583,13 +2583,13 @@ public final class Iterate
     @Aggregating
     public static <T, V> ObjectLongMap<V> sumByInt(Iterable<T> iterable, Function<T, V> groupBy, IntFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumByInt(groupBy, function);
+            return richIterable.sumByInt(groupBy, function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByInt((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByInt(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2604,13 +2604,13 @@ public final class Iterate
     @Aggregating
     public static <T, V> ObjectLongMap<V> sumByLong(Iterable<T> iterable, Function<T, V> groupBy, LongFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumByLong(groupBy, function);
+            return richIterable.sumByLong(groupBy, function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByLong((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByLong(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2625,13 +2625,13 @@ public final class Iterate
     @Aggregating
     public static <T, V> ObjectDoubleMap<V> sumByFloat(Iterable<T> iterable, Function<T, V> groupBy, FloatFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumByFloat(groupBy, function);
+            return richIterable.sumByFloat(groupBy, function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByFloat((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByFloat(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2646,13 +2646,13 @@ public final class Iterate
     @Aggregating
     public static <T, V> ObjectDoubleMap<V> sumByDouble(Iterable<T> iterable, Function<T, V> groupBy, DoubleFunction<? super T> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).sumByDouble(groupBy, function);
+            return richIterable.sumByDouble(groupBy, function);
         }
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.sumByDouble((List<T>) iterable, groupBy, function);
+            return ListIterate.sumByDouble(list, groupBy, function);
         }
         if (iterable != null)
         {
@@ -2671,13 +2671,13 @@ public final class Iterate
             Function3<? super IV, ? super T, ? super P, ? extends IV> function,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).injectIntoWith(injectValue, function, parameter);
+            return mutableCollection.injectIntoWith(injectValue, function, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.injectIntoWith(injectValue, (ArrayList<T>) iterable, function, parameter);
+            return ArrayListIterate.injectIntoWith(injectValue, arrayList, function, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2697,13 +2697,13 @@ public final class Iterate
     @Testing
     public static <T> boolean anySatisfy(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).anySatisfy(predicate);
+            return richIterable.anySatisfy(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.anySatisfy((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.anySatisfy(arrayList, predicate);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2726,13 +2726,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).anySatisfyWith(predicate, parameter);
+            return mutableCollection.anySatisfyWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.anySatisfyWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.anySatisfyWith(arrayList, predicate, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2752,13 +2752,13 @@ public final class Iterate
     @Testing
     public static <T> boolean allSatisfy(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).allSatisfy(predicate);
+            return richIterable.allSatisfy(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.allSatisfy((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.allSatisfy(arrayList, predicate);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2780,13 +2780,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).allSatisfyWith(predicate, parameter);
+            return mutableCollection.allSatisfyWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.allSatisfyWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.allSatisfyWith(arrayList, predicate, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2806,13 +2806,13 @@ public final class Iterate
     @Testing
     public static <T> boolean noneSatisfy(Iterable<T> iterable, Predicate<? super T> predicate)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).noneSatisfy(predicate);
+            return richIterable.noneSatisfy(predicate);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.noneSatisfy((ArrayList<T>) iterable, predicate);
+            return ArrayListIterate.noneSatisfy(arrayList, predicate);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -2835,13 +2835,13 @@ public final class Iterate
             Predicate2<? super T, ? super P> predicate,
             P parameter)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).noneSatisfyWith(predicate, parameter);
+            return mutableCollection.noneSatisfyWith(predicate, parameter);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.noneSatisfyWith((ArrayList<T>) iterable, predicate, parameter);
+            return ArrayListIterate.noneSatisfyWith(arrayList, predicate, parameter);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3017,13 +3017,13 @@ public final class Iterate
         {
             throw new NullPointerException();
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
-            return ((Collection<T>) iterable).toArray();
+            return collection.toArray();
         }
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).toArray();
+            return richIterable.toArray();
         }
         MutableList<T> result = Lists.mutable.empty();
         Iterate.addAllTo(iterable, result);
@@ -3036,13 +3036,13 @@ public final class Iterate
     @Converting
     public static <T> T[] toArray(Iterable<? extends T> iterable, T[] target)
     {
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<? extends T> collection)
         {
-            return ((Collection<T>) iterable).toArray(target);
+            return collection.toArray(target);
         }
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<? extends T> richIterable)
         {
-            return ((RichIterable<T>) iterable).toArray(target);
+            return richIterable.toArray(target);
         }
         MutableList<T> result = Lists.mutable.empty();
         Iterate.addAllTo(iterable, result);
@@ -3060,13 +3060,13 @@ public final class Iterate
             Iterable<T> iterable,
             Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).groupBy(function);
+            return mutableCollection.groupBy(function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.groupBy((ArrayList<T>) iterable, function);
+            return ArrayListIterate.groupBy(arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3095,13 +3095,13 @@ public final class Iterate
             Function<? super T, ? extends V> function,
             R targetMultimap)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).groupBy(function, targetMultimap);
+            return richIterable.groupBy(function, targetMultimap);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.groupBy((ArrayList<T>) iterable, function, targetMultimap);
+            return ArrayListIterate.groupBy(arrayList, function, targetMultimap);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3124,13 +3124,13 @@ public final class Iterate
             Function0<? extends V> zeroValueFactory,
             Procedure2<? super V, ? super T> mutatingAggregator)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).aggregateInPlaceBy(groupBy, zeroValueFactory, mutatingAggregator);
+            return mutableCollection.aggregateInPlaceBy(groupBy, zeroValueFactory, mutatingAggregator);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.aggregateInPlaceBy((ArrayList<T>) iterable, groupBy, zeroValueFactory, mutatingAggregator);
+            return ArrayListIterate.aggregateInPlaceBy(arrayList, groupBy, zeroValueFactory, mutatingAggregator);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3153,13 +3153,13 @@ public final class Iterate
             Function0<? extends V> zeroValueFactory,
             Function2<? super V, ? super T, ? extends V> nonMutatingAggregator)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).aggregateBy(groupBy, zeroValueFactory, nonMutatingAggregator);
+            return mutableCollection.aggregateBy(groupBy, zeroValueFactory, nonMutatingAggregator);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.aggregateBy((ArrayList<T>) iterable, groupBy, zeroValueFactory, nonMutatingAggregator);
+            return ArrayListIterate.aggregateBy(arrayList, groupBy, zeroValueFactory, nonMutatingAggregator);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3183,13 +3183,13 @@ public final class Iterate
             Iterable<T> iterable,
             Function<? super T, ? extends Iterable<V>> function)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).groupByEach(function);
+            return mutableCollection.groupByEach(function);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.groupByEach((ArrayList<T>) iterable, function);
+            return ArrayListIterate.groupByEach(arrayList, function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3218,13 +3218,13 @@ public final class Iterate
             Function<? super T, ? extends Iterable<V>> function,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).groupByEach(function, targetCollection);
+            return richIterable.groupByEach(function, targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.groupByEach((ArrayList<T>) iterable, function, targetCollection);
+            return ArrayListIterate.groupByEach(arrayList, function, targetCollection);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3271,9 +3271,9 @@ public final class Iterate
             Iterable<T> iterable,
             Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.groupByUniqueKey((List<T>) iterable, function);
+            return ListIterate.groupByUniqueKey(list, function);
         }
         if (iterable != null)
         {
@@ -3291,9 +3291,9 @@ public final class Iterate
             Function<? super T, ? extends V> function,
             R target)
     {
-        if (iterable instanceof List)
+        if (iterable instanceof List<T> list)
         {
-            return ListIterate.groupByUniqueKey((List<T>) iterable, function, target);
+            return ListIterate.groupByUniqueKey(list, function, target);
         }
         if (iterable != null)
         {
@@ -3363,13 +3363,13 @@ public final class Iterate
     @Transforming
     public static <X, Y> Collection<Pair<X, Y>> zip(Iterable<X> xs, Iterable<Y> ys)
     {
-        if (xs instanceof MutableCollection)
+        if (xs instanceof MutableCollection<X> mutableCollection)
         {
-            return ((MutableCollection<X>) xs).zip(ys);
+            return mutableCollection.zip(ys);
         }
-        if (xs instanceof ArrayList)
+        if (xs instanceof ArrayList<X> arrayList)
         {
-            return ArrayListIterate.zip((ArrayList<X>) xs, ys);
+            return ArrayListIterate.zip(arrayList, ys);
         }
         if (xs instanceof RandomAccess)
         {
@@ -3391,13 +3391,13 @@ public final class Iterate
             Iterable<Y> ys,
             R targetCollection)
     {
-        if (xs instanceof RichIterable)
+        if (xs instanceof RichIterable<X> richIterable)
         {
-            return ((RichIterable<X>) xs).zip(ys, targetCollection);
+            return richIterable.zip(ys, targetCollection);
         }
-        if (xs instanceof ArrayList)
+        if (xs instanceof ArrayList<X> arrayList)
         {
-            return ArrayListIterate.zip((ArrayList<X>) xs, ys, targetCollection);
+            return ArrayListIterate.zip(arrayList, ys, targetCollection);
         }
         if (xs instanceof RandomAccess)
         {
@@ -3416,25 +3416,25 @@ public final class Iterate
     @Transforming
     public static <T> Collection<Pair<T, Integer>> zipWithIndex(Iterable<T> iterable)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            return ((MutableCollection<T>) iterable).zipWithIndex();
+            return mutableCollection.zipWithIndex();
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.zipWithIndex((ArrayList<T>) iterable);
+            return ArrayListIterate.zipWithIndex(arrayList);
         }
         if (iterable instanceof RandomAccess)
         {
             return RandomAccessListIterate.zipWithIndex((List<T>) iterable);
         }
-        if (iterable instanceof Collection)
+        if (iterable instanceof Collection<T> collection)
         {
             return IterableIterate.zipWithIndex(
                     iterable,
                     DefaultSpeciesNewStrategy.INSTANCE.speciesNew(
-                            (Collection<T>) iterable,
-                            ((Collection<T>) iterable).size()));
+                            collection,
+                            collection.size()));
         }
         if (iterable != null)
         {
@@ -3451,13 +3451,13 @@ public final class Iterate
             Iterable<T> iterable,
             R targetCollection)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).zipWithIndex(targetCollection);
+            return richIterable.zipWithIndex(targetCollection);
         }
-        if (iterable instanceof ArrayList)
+        if (iterable instanceof ArrayList<T> arrayList)
         {
-            return ArrayListIterate.zipWithIndex((ArrayList<T>) iterable, targetCollection);
+            return ArrayListIterate.zipWithIndex(arrayList, targetCollection);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3476,9 +3476,9 @@ public final class Iterate
     @Grouping
     public static <T> RichIterable<RichIterable<T>> chunk(Iterable<T> iterable, int size)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).chunk(size);
+            return richIterable.chunk(size);
         }
         if (iterable != null)
         {
@@ -3545,9 +3545,9 @@ public final class Iterate
             String separator,
             String end)
     {
-        if (iterable instanceof MutableCollection)
+        if (iterable instanceof MutableCollection<T> mutableCollection)
         {
-            ((MutableCollection<T>) iterable).appendString(appendable, start, separator, end);
+            mutableCollection.appendString(appendable, start, separator, end);
         }
         else if (iterable instanceof RandomAccess)
         {
@@ -3569,9 +3569,9 @@ public final class Iterate
     @Finding
     public static <T, V extends Comparable<? super V>> T maxBy(Iterable<T> iterable, Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).maxBy(function);
+            return richIterable.maxBy(function);
         }
         if (iterable instanceof RandomAccess)
         {
@@ -3590,9 +3590,9 @@ public final class Iterate
     @Finding
     public static <T, V extends Comparable<? super V>> T minBy(Iterable<T> iterable, Function<? super T, ? extends V> function)
     {
-        if (iterable instanceof RichIterable)
+        if (iterable instanceof RichIterable<T> richIterable)
         {
-            return ((RichIterable<T>) iterable).minBy(function);
+            return richIterable.minBy(function);
         }
         if (iterable instanceof RandomAccess)
         {
