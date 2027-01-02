@@ -61,38 +61,6 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
 
     @Override
     @Test
-    public void Map_values_forEach()
-    {
-        // TODO: Optimize values().forEach() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).values().forEach(each -> { }));
-    }
-
-    @Override
-    @Test
-    public void OrderedIterable_toStack()
-    {
-        // TODO: Optimize toStack() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toStack());
-    }
-
-    @Override
-    @Test
-    public void RichIterable_fused_collectMakeString()
-    {
-        // TODO: Optimize asLazy() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).asLazy().collect(String::valueOf).makeString());
-    }
-
-    @Override
-    @Test
-    public void RichIterable_toArray()
-    {
-        // TODO: Optimize toArray() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toArray());
-    }
-
-    @Override
-    @Test
     public void RichIterable_countBy()
     {
         // TODO: Optimize countBy() to avoid delegating to iterator().
