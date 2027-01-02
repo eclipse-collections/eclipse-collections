@@ -1634,6 +1634,12 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public boolean anySatisfy(Predicate<? super V> predicate)
+    {
+        return this.detectIndex(predicate) != -1;
+    }
+
+    @Override
     public Pair<K, V> detect(Predicate2<? super K, ? super V> predicate)
     {
         int count = 0;
