@@ -1634,6 +1634,44 @@ public class OrderedHashMap<K, V>
     }
 
     @Override
+    public V detect(Predicate<? super V> predicate)
+    {
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                V value = (V) this.orderedKeyValues[i + 1];
+                if (predicate.accept(value))
+                {
+                    return value;
+                }
+                count++;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Optional<V> detectOptional(Predicate<? super V> predicate)
+    {
+        int count = 0;
+        for (int i = 0; count < this.size; i += 2)
+        {
+            if (isNonSentinel(this.orderedKeyValues[i]))
+            {
+                V value = (V) this.orderedKeyValues[i + 1];
+                if (predicate.accept(value))
+                {
+                    return Optional.of(value);
+                }
+                count++;
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
     public Pair<K, V> detect(Predicate2<? super K, ? super V> predicate)
     {
         int count = 0;
