@@ -69,26 +69,10 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
 
     @Override
     @Test
-    public void OrderedIterable_toStack()
-    {
-        // TODO: Optimize toStack() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toStack());
-    }
-
-    @Override
-    @Test
     public void RichIterable_fused_collectMakeString()
     {
         // TODO: Optimize asLazy() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).asLazy().collect(String::valueOf).makeString());
-    }
-
-    @Override
-    @Test
-    public void RichIterable_toArray()
-    {
-        // TODO: Optimize toArray() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toArray());
     }
 
     @Override
@@ -162,14 +146,6 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
         public final <T> Collection<T> newWith(T... elements)
         {
             return OrderedHashMapNoIteratorTest.this.newWith(elements).values();
-        }
-
-        @Override
-        @Test
-        public void Collection_toArray()
-        {
-            // TODO: Optimize values().toArray() to avoid delegating to iterator().
-            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toArray());
         }
     }
 }
