@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.SortedMap;
 import java.util.function.BiFunction;
 
+import org.eclipse.collections.api.block.function.Function;
 import org.eclipse.collections.api.block.predicate.Predicate;
 import org.eclipse.collections.api.block.procedure.Procedure2;
 import org.eclipse.collections.api.collection.MutableCollection;
@@ -357,5 +358,11 @@ public class SortedMapAdapter<K, V>
     public MutableList<V> distinct()
     {
         return this.asLazy().distinct().toList();
+    }
+
+    @Override
+    public <R> MutableList<V> distinctBy(Function<? super V, ? extends R> function)
+    {
+        return this.asLazy().distinctBy(function).toList();
     }
 }

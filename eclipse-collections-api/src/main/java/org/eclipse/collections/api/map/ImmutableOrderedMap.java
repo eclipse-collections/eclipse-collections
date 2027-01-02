@@ -112,6 +112,9 @@ public interface ImmutableOrderedMap<K, V> extends OrderedMap<K, V>, ImmutableMa
     ImmutableList<V> distinct();
 
     @Override
+    <V1> ImmutableList<V> distinctBy(Function<? super V, ? extends V1> function);
+
+    @Override
     ImmutableList<V> select(Predicate<? super V> predicate);
 
     @Override

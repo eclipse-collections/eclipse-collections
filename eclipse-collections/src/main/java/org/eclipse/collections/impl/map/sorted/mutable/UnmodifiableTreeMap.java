@@ -1328,6 +1328,12 @@ public class UnmodifiableTreeMap<K, V>
     }
 
     @Override
+    public <V1> MutableList<V> distinctBy(Function<? super V, ? extends V1> function)
+    {
+        return this.asLazy().distinctBy(function).toList();
+    }
+
+    @Override
     public int detectLastIndex(Predicate<? super V> predicate)
     {
         throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".detectLastIndex() not implemented yet");

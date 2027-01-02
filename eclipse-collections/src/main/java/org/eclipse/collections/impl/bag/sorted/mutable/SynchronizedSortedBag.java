@@ -333,6 +333,15 @@ public class SynchronizedSortedBag<T>
     }
 
     @Override
+    public <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        synchronized (this.getLock())
+        {
+            return this.getDelegate().distinctBy(function);
+        }
+    }
+
+    @Override
     public MutableSortedBag<T> takeWhile(Predicate<? super T> predicate)
     {
         synchronized (this.getLock())

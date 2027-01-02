@@ -130,6 +130,12 @@ public final class EmptyLazyIterable<T>
     }
 
     @Override
+    public <V> LazyIterable<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this;
+    }
+
+    @Override
     public int size()
     {
         return 0;

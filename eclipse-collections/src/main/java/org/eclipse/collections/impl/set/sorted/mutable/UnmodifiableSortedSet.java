@@ -291,6 +291,12 @@ public class UnmodifiableSortedSet<T>
     }
 
     @Override
+    public <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this.getSortedSet().distinctBy(function);
+    }
+
+    @Override
     public MutableSortedSet<T> takeWhile(Predicate<? super T> predicate)
     {
         return this.getSortedSet().takeWhile(predicate);

@@ -379,6 +379,12 @@ abstract class AbstractImmutableSortedSet<T> extends AbstractImmutableCollection
     }
 
     @Override
+    public <V> ImmutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this.asLazy().distinctBy(function).into(TreeSortedSet.newSet(this.comparator())).toImmutable();
+    }
+
+    @Override
     public ImmutableSortedSet<T> takeWhile(Predicate<? super T> predicate)
     {
         MutableSortedSet<T> result = TreeSortedSet.newSet(this.comparator());

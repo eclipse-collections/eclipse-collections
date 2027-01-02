@@ -293,6 +293,12 @@ public abstract class AbstractLazyIterable<T>
         return LazyIterate.distinct(this);
     }
 
+    @Override
+    public <V> LazyIterable<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return LazyIterate.distinctBy(this, function);
+    }
+
     public MutableStack<T> toStack()
     {
         return ArrayStack.newStack(this);

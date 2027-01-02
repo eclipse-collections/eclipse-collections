@@ -525,6 +525,16 @@ class ImmutableSortedBagImpl<T>
     }
 
     @Override
+    public <V> ImmutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return ArrayAdapter.adapt(this.elements)
+                .asLazy()
+                .distinctBy(function)
+                .into(SortedSets.mutable.with(this.comparator()))
+                .toImmutable();
+    }
+
+    @Override
     public <S> boolean corresponds(OrderedIterable<S> other, Predicate2<? super T, ? super S> predicate)
     {
         if (this.size != other.size())

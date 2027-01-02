@@ -90,6 +90,9 @@ public interface OrderedMap<K, V>
     ListIterable<V> distinct();
 
     @Override
+    <V1> ListIterable<V> distinctBy(Function<? super V, ? extends V1> function);
+
+    @Override
     ListIterable<V> select(Predicate<? super V> predicate);
 
     @Override

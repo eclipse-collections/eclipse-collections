@@ -10,7 +10,11 @@
 
 package org.eclipse.collections.impl.lazy;
 
+import java.util.Locale;
+
 import org.eclipse.collections.api.LazyIterable;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.MutableList;
 import org.eclipse.collections.impl.block.function.AddFunction;
 import org.eclipse.collections.impl.list.Interval;
 import org.eclipse.collections.impl.list.mutable.FastList;
@@ -22,6 +26,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LazyIterableAdapterTest extends AbstractLazyIterableTestCase
 {
@@ -94,5 +100,51 @@ public class LazyIterableAdapterTest extends AbstractLazyIterableTestCase
         assertEquals(
                 FastList.newListWith(3, 2, 4, 1, 5),
                 iterable.distinct().toList());
+    }
+
+    @Override
+    @Test
+    public void distinctBy()
+    {
+        super.distinctBy();
+
+        assertEquals(
+                Lists.immutable.with("A", "b", "c", "D", "E"),
+                this.newWith("A", "a", "b", "c", "B", "D", "d", "E", "e").distinctBy(String::toLowerCase).toList());
+
+        assertEquals(
+                Lists.immutable.empty(),
+                this.<String>newWith().distinctBy(String::toLowerCase).toList());
+
+        // null is a key like any other
+        assertEquals(
+                Lists.immutable.with("A", "b"),
+                this.newWith("A", "b", "C").distinctBy(each -> "b".equals(each) ? each : null).toList());
+
+        // Deferred, evaluates the function once per element, and starts over on each evaluation
+        MutableList<String> evaluated = Lists.mutable.empty();
+        LazyIterable<String> distinct = this.newWith("A", "a", "b", "B").distinctBy(each ->
+        {
+            evaluated.add(each);
+            return each.toLowerCase(Locale.ROOT);
+        });
+        assertEquals(Lists.immutable.empty(), evaluated);
+        assertEquals(Lists.immutable.with("A", "b"), distinct.toList());
+        assertEquals(Lists.immutable.with("A", "a", "b", "B"), evaluated);
+        assertEquals(Lists.immutable.with("A", "b"), distinct.toList());
+        evaluated.clear();
+
+        // Short circuits, and never passes a duplicate to the predicate
+        assertEquals("b", distinct.detect(each -> !"A".equals(each)));
+        assertEquals("b", distinct.detectOptional(each -> !"A".equals(each)).get());
+        assertTrue(distinct.anySatisfy("b"::equals));
+        assertFalse(distinct.allSatisfy("A"::equals));
+        assertFalse(distinct.noneSatisfy("b"::equals));
+        assertEquals(
+                Lists.immutable.with("A", "a", "b", "A", "a", "b", "A", "a", "b", "A", "a", "b", "A", "a", "b"),
+                evaluated);
+        assertFalse(distinct.anySatisfy("a"::equals));
+        assertTrue(distinct.allSatisfy(each -> !"a".equals(each)));
+        assertTrue(distinct.noneSatisfy("a"::equals));
     }
 }

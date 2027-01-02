@@ -89,6 +89,9 @@ public interface MutableStack<T> extends StackIterable<T>
     @Override
     MutableStack<T> distinct();
 
+    @Override
+    <V> MutableStack<T> distinctBy(Function<? super T, ? extends V> function);
+
     MutableStack<T> asUnmodifiable();
 
     MutableStack<T> asSynchronized();

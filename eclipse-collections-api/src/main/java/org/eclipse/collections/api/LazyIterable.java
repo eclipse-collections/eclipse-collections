@@ -58,10 +58,10 @@ import org.eclipse.collections.api.tuple.Pair;
  * </li></ul>
  * <li><b>Filtering 🚰</b>
  * <ul><li>
- * {@link #collectIf(Predicate, Function)}, {@link #distinct()}, {@link #drop(int)}, {@link #dropWhile(Predicate)},
- * {@link #reject(Predicate)}, {@link #rejectWith(Predicate2, Object)}, {@link #select(Predicate)},
- * {@link #selectInstancesOf(Class)}, {@link #selectWith(Predicate2, Object)}, {@link #take(int)},
- * {@link #takeWhile(Predicate)}
+ * {@link #collectIf(Predicate, Function)}, {@link #distinct()}, {@link #distinctBy(Function)}, {@link #drop(int)},
+ * {@link #dropWhile(Predicate)}, {@link #reject(Predicate)}, {@link #rejectWith(Predicate2, Object)},
+ * {@link #select(Predicate)}, {@link #selectInstancesOf(Class)}, {@link #selectWith(Predicate2, Object)},
+ * {@link #take(int)}, {@link #takeWhile(Predicate)}
  * </li></ul>
  * <li><b>Finding 🔎</b>
  * <ul><li>
@@ -216,6 +216,15 @@ public interface LazyIterable<T>
      */
     @Filtering
     LazyIterable<T> distinct();
+
+    /**
+     * Creates a deferred distinct iterable to get distinct elements from the current iterable,
+     * compared by the results of the specified function.
+     *
+     * @since 14.0
+     */
+    @Filtering
+    <V> LazyIterable<T> distinctBy(Function<? super T, ? extends V> function);
 
     /**
      * Creates a deferred flattening iterable for the current iterable.

@@ -203,6 +203,9 @@ public interface MutableSortedMap<K, V>
     MutableList<V> distinct();
 
     @Override
+    <R> MutableList<V> distinctBy(Function<? super V, ? extends R> function);
+
+    @Override
     MutableSet<Entry<K, V>> entrySet();
 
     /**

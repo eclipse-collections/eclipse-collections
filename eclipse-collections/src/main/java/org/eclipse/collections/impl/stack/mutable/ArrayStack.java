@@ -1229,6 +1229,12 @@ public class ArrayStack<T> implements MutableStack<T>, Externalizable
     }
 
     @Override
+    public <V> MutableStack<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return ArrayStack.newStackFromTopToBottom(this.delegate.asReversed().distinctBy(function));
+    }
+
+    @Override
     public int indexOf(Object object)
     {
         throw new UnsupportedOperationException(this.getClass().getSimpleName() + ".indexOf() not implemented yet");

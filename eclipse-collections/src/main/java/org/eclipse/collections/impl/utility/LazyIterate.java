@@ -25,6 +25,7 @@ import org.eclipse.collections.api.tuple.Pair;
 import org.eclipse.collections.impl.lazy.ChunkIterable;
 import org.eclipse.collections.impl.lazy.CollectIterable;
 import org.eclipse.collections.impl.lazy.CompositeIterable;
+import org.eclipse.collections.impl.lazy.DistinctByIterable;
 import org.eclipse.collections.impl.lazy.DistinctIterable;
 import org.eclipse.collections.impl.lazy.DropIterable;
 import org.eclipse.collections.impl.lazy.DropWhileIterable;
@@ -53,8 +54,9 @@ import org.eclipse.collections.impl.tuple.Tuples;
  * <ul>
  * <li><b>Filtering 🚰</b>
  * <ul><li>
- * {@link #collectIf(Iterable, Predicate, Function)}, {@link #distinct(Iterable)}, {@link #drop(Iterable, int)},
- * {@link #dropWhile(Iterable, Predicate)}, {@link #reject(Iterable, Predicate)}, {@link #select(Iterable, Predicate)},
+ * {@link #collectIf(Iterable, Predicate, Function)}, {@link #distinct(Iterable)},
+ * {@link #distinctBy(Iterable, Function)}, {@link #drop(Iterable, int)}, {@link #dropWhile(Iterable, Predicate)},
+ * {@link #reject(Iterable, Predicate)}, {@link #select(Iterable, Predicate)},
  * {@link #selectInstancesOf(Iterable, Class)}, {@link #take(Iterable, int)}, {@link #takeWhile(Iterable, Predicate)}
  * </li></ul>
  * <li><b>Grouping 🏘️</b>
@@ -217,6 +219,18 @@ public final class LazyIterate
     public static <T> LazyIterable<T> distinct(Iterable<T> iterable)
     {
         return new DistinctIterable<>(iterable);
+    }
+
+    /**
+     * Creates a deferred distinct iterable for the specified iterable,
+     * with elements compared by the results of the specified function.
+     *
+     * @since 14.0
+     */
+    @Filtering
+    public static <T, V> LazyIterable<T> distinctBy(Iterable<T> iterable, Function<? super T, ? extends V> function)
+    {
+        return new DistinctByIterable<>(iterable, function);
     }
 
     /**

@@ -1529,6 +1529,15 @@ public final class SynchronizedStack<T> implements MutableStack<T>, Serializable
     }
 
     @Override
+    public <V> MutableStack<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        synchronized (this.lock)
+        {
+            return this.delegate.distinctBy(function);
+        }
+    }
+
+    @Override
     public <V> MutableStack<V> collectWithIndex(ObjectIntToObjectFunction<? super T, ? extends V> function)
     {
         synchronized (this.lock)

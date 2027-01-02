@@ -181,6 +181,9 @@ public interface ImmutableSortedBag<T>
     ImmutableSortedSet<T> distinct();
 
     @Override
+    <V> ImmutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     ImmutableSortedBag<T> takeWhile(Predicate<? super T> predicate);
 
     @Override

@@ -968,4 +968,15 @@ public abstract class AbstractLazyIterableTestCase
                 HashBag.newBagWith(1, 2, 3, 4, 5),
                 integers.distinct().toBag());
     }
+
+    @Test
+    public void distinctBy()
+    {
+        assertEquals(
+                Bags.immutable.with("a", "b", "c", "d", "e"),
+                this.newWith("A", "a", "b", "c", "B", "D", "d", "E", "e")
+                        .distinctBy(String::toLowerCase)
+                        .collect(String::toLowerCase)
+                        .toBag());
+    }
 }

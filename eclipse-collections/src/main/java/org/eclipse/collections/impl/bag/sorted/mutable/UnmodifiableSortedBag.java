@@ -378,6 +378,12 @@ public class UnmodifiableSortedBag<T>
     }
 
     @Override
+    public <V> MutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function)
+    {
+        return this.getSortedBag().distinctBy(function);
+    }
+
+    @Override
     public <S> boolean corresponds(OrderedIterable<S> other, Predicate2<? super T, ? super S> predicate)
     {
         return this.getSortedBag().corresponds(other, predicate);

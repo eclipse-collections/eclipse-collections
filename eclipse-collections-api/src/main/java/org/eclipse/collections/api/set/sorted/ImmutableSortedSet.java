@@ -150,6 +150,9 @@ public interface ImmutableSortedSet<T>
     ImmutableSortedSet<T> distinct();
 
     @Override
+    <V> ImmutableSortedSet<T> distinctBy(Function<? super T, ? extends V> function);
+
+    @Override
     ImmutableSortedSet<T> takeWhile(Predicate<? super T> predicate);
 
     @Override

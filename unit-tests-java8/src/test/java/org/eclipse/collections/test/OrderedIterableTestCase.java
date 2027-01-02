@@ -574,6 +574,31 @@ public interface OrderedIterableTestCase extends RichIterableTestCase
     }
 
     @Test
+    default void OrderedIterable_distinctBy()
+    {
+        assertIterablesEqual(
+                switch (this.getOrderingType())
+                {
+                    case SORTED_NATURAL -> Lists.immutable.with(1, 2);
+                    case UNORDERED, INSERTION_ORDER, SORTED_REVERSE_NATURAL -> Lists.immutable.with(5, 4);
+                },
+                ((OrderedIterable<Integer>) this.newWith(5, 4, 3, 2, 1)).distinctBy(each -> each % 2).toList());
+
+        if (!this.allowsDuplicates())
+        {
+            return;
+        }
+
+        assertIterablesEqual(
+                switch (this.getOrderingType())
+                {
+                    case SORTED_NATURAL -> Lists.immutable.with(0, 1);
+                    case UNORDERED, INSERTION_ORDER, SORTED_REVERSE_NATURAL -> Lists.immutable.with(3, 2);
+                },
+                ((OrderedIterable<Integer>) this.newWith(3, 3, 3, 2, 2, 1, 0, 0)).distinctBy(each -> each % 2).toList());
+    }
+
+    @Test
     default void OrderedIterable_toStack()
     {
         // toStack() pushes the elements in iteration order, so the last element ends up on top

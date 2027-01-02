@@ -161,6 +161,20 @@ public interface MutableOrderedMapTestCase extends OrderedMapIterableTestCase, M
 
     @Override
     @Test
+    default void OrderedIterable_distinctBy()
+    {
+        OrderedMapIterableTestCase.super.OrderedIterable_distinctBy();
+
+        if (this.allowsDuplicates() && this.allowsRemove())
+        {
+            MutableOrderedMap<Integer, Integer> withGap = this.newWithKeysValues(4, 4, 3, 3, 2, 2, 1, 1);
+            withGap.removeKey(3);
+            assertIterablesEqual(Lists.immutable.with(4, 1), withGap.distinctBy(each -> each % 2));
+        }
+    }
+
+    @Override
+    @Test
     default void OrderedIterable_detectIndex()
     {
         OrderedMapIterableTestCase.super.OrderedIterable_detectIndex();

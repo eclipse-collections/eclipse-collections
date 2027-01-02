@@ -75,6 +75,17 @@ public class ImmutableArrayStackTest extends ImmutableStackTestCase
     }
 
     @Test
+    public void distinctBy()
+    {
+        assertEquals(
+                Lists.immutable.with(5, 4),
+                ImmutableArrayStack.newStackFromTopToBottom(5, 5, 4, 3, 2, 1).distinctBy(each -> each % 2).toList());
+        assertEquals(
+                Lists.immutable.empty(),
+                ImmutableArrayStack.<Integer>newStack().distinctBy(each -> each % 2).toList());
+    }
+
+    @Test
     public void push()
     {
         ImmutableStack<Integer> stack = this.newStackWith(1, 2, 3);
