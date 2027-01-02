@@ -123,6 +123,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
 
     @Override
     @Test
+    public void Map_values_remove()
+    {
+        // TODO: Optimize values().remove() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).values().remove(2));
+    }
+
+    @Override
+    @Test
     public void InternalIterable_forEachWith()
     {
         // TODO: Optimize forEachWith() to avoid delegating to iterator().
@@ -316,6 +324,15 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
         public final <T> Collection<T> newWith(T... elements)
         {
             return OrderedMapAdapterNoIteratorTest.this.newWith(elements).values();
+        }
+
+        @Override
+        @Test
+        public void Collection_remove_removeAll()
+        {
+            // TODO: Optimize values().remove() and values().removeAll() to avoid delegating to iterator().
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).remove(2));
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).removeAll(Lists.mutable.with(1, 2)));
         }
     }
 }
