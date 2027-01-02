@@ -30,12 +30,4 @@ public interface NoIteratorOrderedMapValuesCollectionTestCase extends NoIterator
         // TODO: Optimize values().retainAll() to avoid delegating to iterator().
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).retainAll(Lists.mutable.with(1, 2)));
     }
-
-    @Override
-    @Test
-    default void Object_toString()
-    {
-        // TODO: Optimize values().toString() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).toString());
-    }
 }
